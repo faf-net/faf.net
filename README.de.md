@@ -43,8 +43,7 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
   **Workbench Design 1.0** um — ein persönliches Design-System in warmen, gedämpften Farben mit
   einem einzigen Akzent in Bernstein, benannt nach dem Betriebssystem des Amiga
   ([faf-net/workbench](https://github.com/faf-net/workbench)).
-- **Deutsch oder Englisch:** der Schalter DE|EN in der Titelleiste des Bildschirms, links neben
-  den Tiefen-Gadgets, schaltet alle Texte der Workbench um (Menüs, Fenstertitel, Icon-Namen,
+- **Deutsch oder Englisch:** der Schalter DE|EN oben links in der Titelleiste des Bildschirms schaltet alle Texte der Workbench um (Menüs, Fenstertitel, Icon-Namen,
   Systemanfragen, Über, Information, Meldungen der Shell); ebenso *Spezial → English/Deutsch*
   und `lang de|en` in der Shell. Die Wahl merkt sich der Browser; beim ersten Besuch gilt die
   Browsersprache, `?lang=de` oder `?lang=en` erzwingt eine. Boot-Text, Guru, Viren, X-Copy und

@@ -752,11 +752,11 @@ let lang = (() => {
 })();
 const DE = {                                     // English → German; everything not listed stays as it is
   // icons and window titles
-  "About":"Über", "Utilities":"Werkzeuge", "Games":"Spiele", "Trashcan":"Mülleimer", "Local AI":"Lokale KI",
+  "About":"Über", "Utilities":"Werkzeuge", "Games":"Spiele", "Local AI":"Lokale KI",
   "Clock":"Uhr", "Calculator":"Rechner", "Preferences":"Voreinstellungen", "System Request":"Systemanfrage", "Empty":"Leer",
   // menus
   "Disk":"Diskette", "Special":"Spezial", "Open":"Öffnen", "Close":"Schließen", "Duplicate":"Duplizieren", "Rename":"Umbenennen",
-  "Info":"Information", "Discard":"Löschen", "Empty Trash":"Mülleimer leeren", "Initialize":"Initialisieren",
+  "Info":"Information", "Discard":"Löschen", "Empty Trash":"Trashcan leeren", "Initialize":"Initialisieren",
   "Clean Up":"Aufräumen", "Last Error":"Letzter Fehler", "Redraw":"Neu zeichnen", "Snapshot":"Position sichern",
   // buttons
   "Save":"Sichern", "Use":"Benutzen", "Reset":"Zurück", "Cancel":"Abbrechen", "Quit":"Ende", "Retry":"Nochmal",
@@ -1103,7 +1103,7 @@ function openInfo(ic) {
   const h = [...ic.label].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
   const bytes = ic.label === "Windows95.exe" ? 25165824 : 900 + h % 24000, blocks = Math.ceil(bytes / 488) + 1;          // OFS: 488 data bytes a block
   const gen = g => {                              // the same facts, in either language
-    const de = g === "de", KIND_DE = { Disk:"Diskette", Drawer:"Schublade", Garbage:"Mülleimer", Project:"Projekt", Tool:"Programm" };
+    const de = g === "de", KIND_DE = { Disk:"Diskette", Drawer:"Schublade", Garbage:"Trashcan", Project:"Projekt", Tool:"Programm" };
     const L = [[(de ? "Name:    " : "Name:    ") + tr(ic.label, g), WH], [(de ? "Typ:     " : "Type:    ") + (de ? KIND_DE[kind] : kind), WH]];
     if (kind === "Disk") {
       const d = { "faf.net":[1386, 372], "RAM DISK":[14, 0] }[ic.label];
@@ -1252,13 +1252,14 @@ function depthGadgets(dx, y) {               // WB 1.3: 50 wide, outlines in col
   fill(dx + 28, y + 1, 14, 6, BK);                                    // front: the black window behind …
   fill(dx + 32, y + 2, 14, 7, BL); fill(dx + 34, y + 3, 10, 5, WH);   // … the outlined one in front
 }
-// The language gadget sits left of the screen's depth gadgets, cut in the same way: three blue separators,
-// two fields, the current language filled. A click on a field picks it, the Special menu and LANG in the Shell do too.
+// The language gadget opens the screen title bar at the top left, where the eye lands first; cut like the
+// depth gadgets: three blue separators, two fields, the current language filled. A click on a field picks it,
+// the Special menu and LANG in the Shell do too.
 const LANG_W = 46;
-const langX = () => LW - 53 - 8 - LANG_W;
+const langX = () => 2;
 function langGadget() {
   const x = langX();
-  fill(x - 4, 0, LANG_W + 8, 10, WH);
+  fill(Math.max(0, x - 4), 0, LANG_W + 8, 10, WH);
   ["de", "en"].forEach((l, i) => {
     const fx = x + 2 + i * 22;
     if (l === lang) fill(fx, 0, 20, 10, BL);
@@ -1636,11 +1637,11 @@ function renderWB() {
   const now = performance.now();
   if (titleMsg && now > titleMsg.until) titleMsg = null;
   fill(0, 0, LW, 10, WH);
-  const room = Math.floor((langX() - 8) / 8);        // characters that fit left of the language gadget
+  const tx0 = langX() + LANG_W + 6, room = Math.floor((LW - 53 - 8 - tx0) / 8);   // characters between the language and depth gadgets
   const bar = (lang === "de"
     ? ["faf.net Workbench.    " + nfmt(freeMem()) + " Bytes frei", "faf.net Workbench. " + nfmt(freeMem()) + " frei", "faf.net Workbench."]
     : ["faf.net Workbench release.    " + freeMem() + " free memory", "faf.net Workbench release. " + freeMem(), "faf.net Workbench release.", "faf.net Workbench"]).find(s => s.length <= room) || "faf.net";
-  text(titleMsg ? tr(titleMsg.t) : bar, 4, 1, BL);
+  text(titleMsg ? tr(titleMsg.t) : bar, tx0, 1, BL);
   langGadget();
   depthGadgets(LW - 53, 0);
 
