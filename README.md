@@ -14,6 +14,7 @@ wide). No frameworks, no build step, no trackers.
 | `index.html` | the Workbench (HTML/CSS/JS inline, Topaz 8 embedded) |
 | `kickstart13.png` | the Workbench 1.3 disk in hand, shown in the "Kickstart 1.3" window |
 | `tut.png` | the Deluxe Paint picture "King Tut" (Avril Harrison, 1985), shown as a text graphic from the "King Tut" icon in the System drawer |
+| `elite.png` | the Triple Elite rank badge from Elite Dangerous (as on chevron.space), shown as a text graphic from the "Elite" icon in the Games drawer |
 | `favicon.svg`, `favicon.ico`, `og.png` | the disk icon for the browser tab and the preview picture for shared links |
 | `404.html` | the page for addresses that do not exist: a Guru Meditation |
 | `sitemap.xml`, `robots.txt`, `.htaccess` | sitemap, crawler rules and the server rules (one host name, compression, caching, security headers) |
@@ -32,7 +33,7 @@ wide). No frameworks, no build step, no trackers.
  Trashcan  Windows95.exe
  System    Kickstart · Shell · Clock · Prefs
  Utilities X-Copy · VirusX · SysInfo · SCA-Virus · ByteBandit · Calculator
- Games     Caves · Bitlings
+ Games     Caves · Bitlings · Elite
 ```
 
 - **Workbench:** drag, resize, close and depth-arrange windows; select icons (complement

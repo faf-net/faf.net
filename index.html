@@ -834,6 +834,7 @@ let multiN = 0;
 function openKick() { picShow("kick"); }
 /* ---------- pictures: drawn as text graphics on their own canvas, in device pixels ------- */
 const TUT = new Image(); TUT.src = "tut.png";
+const ELITE = new Image(); ELITE.src = "elite.png";
 const PIC = {
   kick: { img: KICK, cols: 110, note: "Kickstart 1.3 · © Commodore-Amiga · click to close",
           prep: im => im,                             // the original colours: white paper, the blue-violet disk, black lines
@@ -843,7 +844,10 @@ const PIC = {
             const c = document.createElement("canvas"), x0 = Math.round(im.naturalWidth * .165), w = Math.round(im.naturalWidth * .57);
             c.width = w; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, x0, 0, w, im.naturalHeight, 0, 0, w, im.naturalHeight); return c;
           },
-          opt: () => ({ toene: 14, grund: "0d0c0b", glanz: false, koernung: false, licht: { stark: .55, weit: 5 }, lichtAuto: .8 }) }
+          opt: () => ({ toene: 14, grund: "0d0c0b", glanz: false, koernung: false, licht: { stark: .55, weit: 5 }, lichtAuto: .8 }) },
+  elite: { img: ELITE, cols: 150, note: "Triple Elite · CMDR ChevronX · rank badge from Elite Dangerous, © Frontier Developments · click to close",
+          prep: im => im,                             // the crest on a transparent ground; the text graphic cuts the empty edge itself
+          opt: () => ({ toene: 12, grund: "0d0c0b", glanz: false, koernung: false, licht: { stark: .5, weit: 5 }, lichtAuto: .82 }) }
 };
 let picNow = null;
 function picDraw() {
@@ -1023,7 +1027,7 @@ const INFO_NOTE = {
   "PGP Key":"5F8D 266C 7127 8827", "Lokale KI":"125B on a NAS","Windows95.exe":"requires a real computer", "Trashcan":"empty. honest.",
   "Kickstart":"34.5", "King Tut":"Deluxe Paint, 1985", "Shell":"1> _", "Clock":"tick", "Prefs":"4096 colours", "Calculator":"no slide rule needed",
   "X-Copy":"copy only your own disks", "VirusX":"trust no bootblock", "SysInfo":"68000 at 7.09 MHz",
-  "SCA-Virus":"harmless re-enactment", "ByteBandit":"harmless re-enactment", "Caves":"boulders included", "Bitlings":"mind the gap",
+  "SCA-Virus":"harmless re-enactment", "ByteBandit":"harmless re-enactment", "Caves":"boulders included", "Bitlings":"mind the gap", "Elite":"Combat · Trade · Explore",
   "faf.net":"a private website", "RAM DISK":"gone after reboot", "125B.gguf":"53 GiB of 64 - it fits", "DF1:NDOS":""
 };
 function openInfo(ic) {
@@ -3302,10 +3306,19 @@ function startCaves() {
   kbd.blur(); DC.start(); mode = "cave"; anim();
 }
 function openGames() {
-  openWin({ id:"games", title:"Games", type:"drawer", gauge:false, mem:12288, x:90 + cascade(), y:60 + cascade(), w:200, h:64,
-    icons: [ mkIcon("Caves", "caves", () => startCaves()), mkIcon("Bitlings", "bits", () => startBits()) ] });
+  openWin({ id:"games", title:"Games", type:"drawer", gauge:false, mem:12288, x:90 + cascade(), y:60 + cascade(), w:270, h:64,
+    icons: [ mkIcon("Caves", "caves", () => startCaves()), mkIcon("Bitlings", "bits", () => startBits()), mkIcon("Elite", "elite", () => picShow("elite")) ] });
 }
 
+ICON.elite = makeIcon(34, 20, g => {         // the Triple Elite crest: three stars over the arch, the wings and the ship in the middle
+  g.line(9, 7, 13, 3, 3); g.line(13, 3, 20, 3, 3); g.line(20, 3, 24, 7, 3);                  // the arch
+  [[11, 1], [17, 0], [23, 1]].forEach(([x, y]) => { g.rect(x - 1, y + 1, 3, 1, 3); g.px(x, y, 3); g.px(x, y + 2, 3); });   // three stars
+  g.poly([[0,6],[4,6],[16,17],[14,19]], 1, 2); g.poly([[33,6],[29,6],[17,17],[19,19]], 1, 2);   // the wings
+  g.line(5, 9, 13, 16, 3); g.line(28, 9, 20, 16, 3);
+  g.poly([[16,7],[17,7],[19,13],[17,16],[16,16],[14,13]], 3, 2);                                     // the ship
+  g.rect(16, 17, 2, 3, 2);
+  for (let i = 0; i < 4; i++) { g.px(2 + i, 12 + i * 2, 3); g.px(31 - i, 12 + i * 2, 3); }   // laurel
+});
 /* ---------- PGP Key — the address never appears as text in the page source */
 ICON.tut = makeIcon(34, 20, g => {           // the golden mask: striped headcloth, face, beard
   g.poly([[9,0],[24,0],[33,19],[0,19]], 3, 2);
