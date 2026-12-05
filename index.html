@@ -845,7 +845,7 @@ const PIC = {
             c.width = w; c.height = im.naturalHeight; c.getContext("2d").drawImage(im, x0, 0, w, im.naturalHeight, 0, 0, w, im.naturalHeight); return c;
           },
           opt: () => ({ toene: 14, grund: "0d0c0b", glanz: false, koernung: false, licht: { stark: .55, weit: 5 }, lichtAuto: .8 }) },
-  elite: { img: ELITE, cols: 150, note: "Triple Elite · CMDR ChevronX · rank badge from Elite Dangerous, © Frontier Developments · click to close",
+  elite: { img: ELITE, cols: 150, note: "",                                     // no caption: the badge stands alone (credit in NOTICE)
           prep: im => im,                             // the crest on a transparent ground; the text graphic cuts the empty edge itself
           opt: () => ({ toene: 12, grund: "0d0c0b", glanz: false, koernung: false, licht: { stark: .5, weit: 5 }, lichtAuto: .82 }) }
 };
@@ -860,7 +860,7 @@ function picDraw() {
   const el = document.getElementById("picc");
   tb.zeichne(el, s);
   el.style.width = el.width / dpr + "px"; el.style.height = el.height / dpr + "px";
-  document.getElementById("pict").textContent = P.note;
+  const t = document.getElementById("pict"); t.textContent = P.note; t.style.display = P.note ? "" : "none";
 }
 function picShow(which) {
   picNow = which; busy(600);
