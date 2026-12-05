@@ -28,8 +28,8 @@ wide). No frameworks, no build step, no trackers.
 ```
  Desktop   faf.net · RAM DISK · DF1:NDOS
  faf.net   About · PGP Key · Local AI
-           System · Utilities · Games
-           GitHub (drawer) · Trashcan
+           System · Utilities · GitHub (drawer)
+           Games · Trashcan
  GitHub    Workbench · faf-net · faf.net · Workbench.git · iDX eGPU · strata-xtx · Mail MCP
  Trashcan  Windows95.exe
  System    Kickstart · Shell · Clock · Prefs
