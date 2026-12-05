@@ -44,7 +44,7 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
   einem einzigen Akzent in Bernstein, benannt nach dem Betriebssystem des Amiga
   ([faf-net/workbench](https://github.com/faf-net/workbench)).
 - **Deutsch oder Englisch:** der Schalter DE|EN oben links in der Titelleiste des Bildschirms schaltet alle Texte der Workbench um (Menüs, Fenstertitel, Icon-Namen,
-  Systemanfragen, Über, Information, Meldungen der Shell); ebenso *Spezial → English/Deutsch*
+  Systemanfragen, LiesMich, Information, Meldungen der Shell); ebenso *Spezial → English/Deutsch*
   und `lang de|en` in der Shell. Die Wahl merkt sich der Browser; beim ersten Besuch gilt die
   Browsersprache, `?lang=de` oder `?lang=en` erzwingt eine. Solange jemand den Schalter noch nie benutzt hat, blinkt er nach dem Laden dreimal kurz auf. Boot-Text, Guru, Viren, X-Copy und
   die Spiele bleiben im englischen Original.
