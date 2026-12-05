@@ -1254,7 +1254,7 @@ function depthGadgets(dx, y) {               // WB 1.3: 50 wide, outlines in col
   fill(dx + 32, y + 2, 14, 7, BL); fill(dx + 34, y + 3, 10, 5, WH);   // … the outlined one in front
 }
 // The language gadget opens the screen title bar at the top left, where the eye lands first; cut like the
-// depth gadgets: three blue separators, two fields, the current language filled. A click on a field picks it,
+// depth gadgets: three blue separators, two fields, the current language in orange. A click on a field picks it,
 // the Special menu and LANG in the Shell do too.
 const LANG_W = 46;
 const langX = () => 2;
@@ -1263,8 +1263,8 @@ function langGadget() {
   fill(Math.max(0, x - 4), 0, LANG_W + 8, 10, WH);
   ["de", "en"].forEach((l, i) => {
     const fx = x + 2 + i * 22;
-    if (l === lang) fill(fx, 0, 20, 10, BL);
-    text(l.toUpperCase(), fx + 2, 1, l === lang ? WH : BL);
+    if (l === lang) fill(fx, 0, 20, 10, OR);      // the current language in the accent colour
+    text(l.toUpperCase(), fx + 2, 1, l === lang ? BK : BL);
   });
   for (const sx of [0, 22, 44]) fill(x + sx, 0, 2, 10, BL);
   if (langFlashT) {                               // three short flashes in complement colours, like a DisplayBeep
