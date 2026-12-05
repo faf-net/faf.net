@@ -752,7 +752,7 @@ let lang = (() => {
 })();
 const DE = {                                     // English → German; everything not listed stays as it is
   // icons and window titles
-  "About":"Über", "Utilities":"Werkzeuge", "Games":"Spiele", "Trashcan":"Mülleimer", "Local AI":"Lokale KI",
+  "About":"Über", "Utilities":"Werkzeuge", "Games":"Spiele", "Trashcan":"Mülleimer", "Local AI":"Lokale KI", "Language":"Sprache",
   "Clock":"Uhr", "Calculator":"Rechner", "Preferences":"Voreinstellungen", "System Request":"Systemanfrage", "Empty":"Leer",
   // menus
   "Disk":"Diskette", "Special":"Spezial", "Open":"Öffnen", "Close":"Schließen", "Duplicate":"Duplizieren", "Rename":"Umbenennen",
@@ -1290,6 +1290,7 @@ function applyLang() {                          // what lives outside the canvas
   const sr = D.getElementById("sr-" + lang), other = D.getElementById("sr-" + (de ? "en" : "de"));
   if (sr && other) { sr.hidden = false; other.hidden = true; }
   ICON.ki = ICON_KI[lang]; ICON.ki.paint();        // the chip says KI or AI
+  ICON.lang = ICON_LANG[lang]; ICON.lang.paint();  // the desktop switch shows the current language
   layoutMenus();
   wins.forEach(w => { if (w.type === "text") { const s = aboutSize(); w.w = Math.min(s.w, LW); w.h = Math.min(s.h, LH - 11); w.x = clamp(w.x, 0, LW - w.w); } });
 }
@@ -1714,6 +1715,7 @@ function iconDown(list, x, y, win, p) {
   const ic = iconHit(list, x, y);
   deselectAll();
   if (!ic) return;
+  if (ic.tap) { ic.act(); return; }               // a switch, not a document: one click is enough
   ic.sel = true;
   const now = performance.now();
   if (lastClick.ic === ic && now - lastClick.t < 500) { lastClick.ic = null; ic.act(); return; }
@@ -2166,6 +2168,18 @@ function openVirusX() {
 /* ---------- DF1: ------------------------------------------------------- */
 const df1 = mkIcon("DF1:NDOS", "disk", () => openNDOS());
 deskIcons.push(df1);                      // faf.net · RAM DISK · DF1:
+// The language switch as a desktop icon, where it cannot be missed: two fields, the current language lit.
+// One click flips it (no double-click needed); the DE|EN gadget in the title bar does the same.
+const langIcon = l => makeIcon(46, 18, g => {
+  g.rect(1, 1, 45, 17, 0);                                  // shadow
+  g.rect(0, 0, 45, 16, 2);
+  ["de", "en"].forEach((k, i) => { const x = 2 + i * 21; g.rect(x, 2, 20, 12, k === l ? 3 : 1); g.txt(k.toUpperCase(), x + 2, 4, 2); });
+});
+const ICON_LANG = { de: langIcon("de"), en: langIcon("en") };
+ICON.lang = ICON_LANG[lang];
+const langDesk = mkIcon("Language", "lang", () => setLang(lang === "de" ? "en" : "de"));
+langDesk.tap = true;
+deskIcons.push(langDesk);
 function df1Copied() { df1.label = "faf.net"; df1.img = "sysdisk"; df1.act = () => openDisk("df1"); }
 function df1Reset()  { df1.label = "DF1:NDOS"; df1.img = "disk"; df1.act = () => openNDOS(); }
 

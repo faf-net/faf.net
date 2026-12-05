@@ -26,7 +26,7 @@ wide). No frameworks, no build step, no trackers.
 ## What's inside
 
 ```
- Desktop   faf.net · RAM DISK · DF1:NDOS
+ Desktop   faf.net · RAM DISK · DF1:NDOS · Language
  faf.net   About · GitHub · Workbench
            System · Utilities · Games
            PGP Key · Trashcan
@@ -43,8 +43,8 @@ wide). No frameworks, no build step, no trackers.
   1.3 colours and **Workbench Design 1.0** — a personal design system in warm, muted colours
   with a single amber accent, named after the Amiga's operating system
   ([faf-net/workbench](https://github.com/faf-net/workbench)).
-- **English or German:** the DE|EN gadget in the screen title bar, left of the depth gadgets,
-  switches every Workbench text (menus, window titles, icon labels, requesters, About, Info,
+- **English or German:** the **Language** icon on the desktop (one click, no double-click) and
+  the DE|EN gadget in the screen title bar, left of the depth gadgets, switch every Workbench text (menus, window titles, icon labels, requesters, About, Info,
   Shell messages); so do *Special → Deutsch/English* and `lang de|en` in the Shell. The choice
   is kept in the browser; first visits follow the browser language, `?lang=de` or `?lang=en`
   forces one. Boot text, Guru, viruses, X-Copy and the games stay in their original English.
