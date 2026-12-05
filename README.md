@@ -47,7 +47,7 @@ wide). No frameworks, no build step, no trackers.
   switches every Workbench text (menus, window titles, icon labels, requesters, About, Info,
   Shell messages); so do *Special → Deutsch/English* and `lang de|en` in the Shell. The choice
   is kept in the browser; first visits follow the browser language, `?lang=de` or `?lang=en`
-  forces one. Boot text, Guru, viruses, X-Copy and the games stay in their original English.
+  forces one. Until a visitor has used the switch once, it flashes three times after loading. Boot text, Guru, viruses, X-Copy and the games stay in their original English.
 - **Memory like an A500 with 512K chip RAM:** windows cost memory; when it runs low you get
   "Not enough memory", and on the third attempt in a row a Guru Meditation.
 - **AmigaShell:** `help`, `dir`, `info`, `avail`, `date`, `type about`, `version`, `xcopy`,

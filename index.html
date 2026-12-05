@@ -745,9 +745,10 @@ const sh = { lines:[], inp:"", hist:[], hp:0 };
 /* ---------- language: English or German, switched in the screen title bar --------------- */
 // The pick is kept in localStorage; ?lang=de or ?lang=en in the address overrides it, the browser's language decides first visits.
 const LANGS = ["en", "de"];
+let langPicked = false, langFlashT = 0;           // until someone has used the switch, it lights up briefly after loading
 let lang = (() => {
   try { const q = new URLSearchParams(location.search).get("lang"); if (LANGS.includes(q)) return q; } catch (_) {}
-  try { const v = localStorage.getItem("faf-lang"); if (LANGS.includes(v)) return v; } catch (_) {}
+  try { const v = localStorage.getItem("faf-lang"); if (LANGS.includes(v)) { langPicked = true; return v; } } catch (_) {}
   return /^de\b/i.test(navigator.language || "") ? "de" : "en";
 })();
 const DE = {                                     // English → German; everything not listed stays as it is
@@ -1266,6 +1267,11 @@ function langGadget() {
     text(l.toUpperCase(), fx + 2, 1, l === lang ? WH : BL);
   });
   for (const sx of [0, 22, 44]) fill(x + sx, 0, 2, 10, BL);
+  if (langFlashT) {                               // three short flashes in complement colours, like a DisplayBeep
+    const e = performance.now() - langFlashT;
+    if (e > 2400) langFlashT = 0;
+    else { if (e > 600 && Math.floor((e - 600) / 300) % 2 === 0) comp(x, 0, LANG_W, 10); dirty(); }
+  }
 }
 const langHit = q => q.y < 10 && q.x >= langX() && q.x < langX() + LANG_W ? (q.x < langX() + 23 ? "de" : "en") : null;
 function setLang(l) {
@@ -1273,6 +1279,7 @@ function setLang(l) {
   const was = lang;
   lang = l;
   try { localStorage.setItem("faf-lang", l); } catch (_) {}
+  langPicked = true; langFlashT = 0;
   applyLang();
   if (was !== l) { snd("step"); busy(350); }
   titleMsg = { t:L2("Language: English", "Sprache: Deutsch"), until:performance.now() + 2500 };
@@ -1576,7 +1583,9 @@ async function runBoot(direct) {             // direct: first page load goes str
     await sl(300); b.lines.push(b.cur); b.cur = ""; dirty(); await sl(150);
   }
   if (b !== boot) return;
-  mode = "wb"; openDisk(); busy(900); dirty();
+  mode = "wb"; openDisk(); busy(900);
+  if (direct && !langPicked && !reduce) langFlashT = performance.now();
+  dirty();
 }
 function skipBoot() { boot.skip = true; if (wake) wake(); }
 function renderBoot() {
