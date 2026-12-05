@@ -27,9 +27,10 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
 
 ```
  Desktop   faf.net · RAM DISK · DF1:NDOS
- faf.net   About · PGP Key · Workbench
+ faf.net   About · PGP Key · GitHub (Schublade)
            System · Utilities · Games
            GitHub · Local AI · Trashcan
+ GitHub    Workbench · faf.net · Workbench.git · iDX eGPU · strata-xtx · Mail MCP
  Trashcan  Windows95.exe
  System    Kickstart · Shell · Clock · Prefs
  Utilities X-Copy · VirusX · SysInfo · SCA-Virus · ByteBandit · Calculator
@@ -39,14 +40,15 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
 - **Workbench:** Fenster ziehen, skalieren, schließen, Tiefe; Icons auswählen (Komplementfarben,
   Schubladen ziehen sich auf) und per Doppelklick öffnen; Rechtsklick-Menü (Touch: Titelleiste
   antippen) mit Clean Up, Version u. a.; Amiga-Mauszeiger samt „Zz“-Wolke.
-- **Palette:** Icon „Workbench“ schaltet die vier Farbregister zwischen Original 1.3 und dem
+- **Schublade GitHub:** jedes öffentliche Repository als Icon, das es auf GitHub öffnet.
+- **Palette:** Icon „Workbench“ in der Schublade GitHub schaltet die vier Farbregister zwischen Original 1.3 und dem
   **Workbench Design 1.0** um — ein persönliches Design-System in warmen, gedämpften Farben mit
   einem einzigen Akzent in Bernstein, benannt nach dem Betriebssystem des Amiga
   ([faf-net/workbench](https://github.com/faf-net/workbench)).
 - **Deutsch oder Englisch:** der Schalter DE|EN oben links in der Titelleiste des Bildschirms schaltet alle Texte der Workbench um (Menüs, Fenstertitel, Icon-Namen,
   Systemanfragen, Info, Information, Meldungen der Shell); ebenso *Spezial → English/Deutsch*
   und `lang de|en` in der Shell. Die Wahl merkt sich der Browser; beim ersten Besuch gilt die
-  Browsersprache, `?lang=de` oder `?lang=en` erzwingt eine. Solange jemand den Schalter noch nie benutzt hat, blinkt er nach dem Laden dreimal kurz auf. Boot-Text, Guru, Viren, X-Copy und
+  Browsersprache, `?lang=de` oder `?lang=en` erzwingt eine. Boot-Text, Guru, Viren, X-Copy und
   die Spiele bleiben im englischen Original.
 - **Speicher wie auf einem A500 mit 512K Chip-RAM:** Fenster kosten Speicher; wird es knapp,
   kommt „Not enough memory“, beim dritten Versuch in Folge eine Guru Meditation.

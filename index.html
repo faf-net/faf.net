@@ -745,10 +745,9 @@ const sh = { lines:[], inp:"", hist:[], hp:0 };
 /* ---------- language: English or German, switched in the screen title bar --------------- */
 // The pick is kept in localStorage; ?lang=de or ?lang=en in the address overrides it, the browser's language decides first visits.
 const LANGS = ["en", "de"];
-let langPicked = false, langFlashT = 0;           // until someone has used the switch, it lights up briefly after loading
 let lang = (() => {
   try { const q = new URLSearchParams(location.search).get("lang"); if (LANGS.includes(q)) return q; } catch (_) {}
-  try { const v = localStorage.getItem("faf-lang"); if (LANGS.includes(v)) { langPicked = true; return v; } } catch (_) {}
+  try { const v = localStorage.getItem("faf-lang"); if (LANGS.includes(v)) return v; } catch (_) {}
   return /^de\b/i.test(navigator.language || "") ? "de" : "en";
 })();
 const DE = {                                     // English → German; everything not listed stays as it is
@@ -875,10 +874,10 @@ const cascade = () => wins.length * 14;
 function openDisk(id = "disk") {
   openWin({ id, title:"faf.net", type:"drawer", gauge:true, fill:.79, mem:18432,
     x: (LW < 520 ? 6 : Math.floor(LW * .1)) + (id === "disk" ? 0 : 24), y: 22 + (id === "disk" ? 0 : 16), w: 278, h: 136,
-    rows: [3, 3, 3],                          // About · PGP Key · Workbench / System · Utilities · Games / GitHub · Local AI · Trashcan
-    icons: [ mkIcon("About", "doc", openAbout), mkIcon("PGP Key", "pgp", () => openPGP()), mkIcon("Workbench", "palette", toggleTheme),
+    rows: [3, 3, 3],                          // About · PGP Key · GitHub (drawer) / System · Utilities · Games / GitHub · Local AI · Trashcan
+    icons: [ mkIcon("About", "doc", openAbout), mkIcon("PGP Key", "pgp", () => openPGP()), mkIcon("GitHub", "drawer", openRepos),
              mkIcon("System", "drawer", openSystem), mkIcon("Utilities", "drawer", openUtil), mkIcon("Games", "drawer", openGames),
-             mkIcon("GitHub", "github", goGithub), mkIcon("Local AI", "ki", goKI), mkIcon("Trashcan", "trash", openTrash) ] });
+             mkIcon("GitHub", "github", () => goGithub()), mkIcon("Local AI", "ki", goKI), mkIcon("Trashcan", "trash", openTrash) ] });
 }
 function openSystem() {
   openWin({ id:"system", title:"System", type:"drawer", gauge:false, mem:12288, x:50 + cascade(), y:40 + cascade(), w:Math.min(430, LW - 20), h:64,
@@ -1235,10 +1234,10 @@ function openShell() {
   openWin({ id:"shell", title:"AmigaShell", type:"shell", mem:40960, x:10 + cascade(), y:LH - 130, w:Math.min(560, LW - 20), h:118 });
 }
 const GITHUB = "https://github.com/faf-net";
-function goGithub() {
-  busy(1200); titleMsg = { t:L2("Opening ", "Öffne ") + GITHUB.replace("https://", "") + " ...", until:performance.now() + 2500 };
-  const w = window.open(GITHUB, "_blank");     // "noopener" as feature would always return null
-  if (w) w.opener = null; else setTimeout(() => { location.href = GITHUB; }, 400);
+function goGithub(url = GITHUB) {
+  busy(1200); titleMsg = { t:L2("Opening ", "Öffne ") + url.replace("https://", "") + " ...", until:performance.now() + 2500 };
+  const w = window.open(url, "_blank");        // "noopener" as feature would always return null
+  if (w) w.opener = null; else setTimeout(() => { location.href = url; }, 400);
 }
 function goKI() {                               // the German report or its English twin
   busy(3000); titleMsg = { t:L2("Loading Local AI ...", "Lade Lokale KI ..."), until:performance.now() + 3000 };
@@ -1267,11 +1266,6 @@ function langGadget() {
     text(l.toUpperCase(), fx + 2, 1, l === lang ? BK : BL);
   });
   for (const sx of [0, 22, 44]) fill(x + sx, 0, 2, 10, BL);
-  if (langFlashT) {                               // three short flashes in complement colours, like a DisplayBeep
-    const e = performance.now() - langFlashT;
-    if (e > 2400) langFlashT = 0;
-    else { if (e > 600 && Math.floor((e - 600) / 300) % 2 === 0) comp(x, 0, LANG_W, 10); dirty(); }
-  }
 }
 const langHit = q => q.y < 10 && q.x >= langX() && q.x < langX() + LANG_W ? (q.x < langX() + 23 ? "de" : "en") : null;
 function setLang(l) {
@@ -1279,7 +1273,6 @@ function setLang(l) {
   const was = lang;
   lang = l;
   try { localStorage.setItem("faf-lang", l); } catch (_) {}
-  langPicked = true; langFlashT = 0;
   applyLang();
   if (was !== l) { snd("step"); busy(350); }
   titleMsg = { t:L2("Language: English", "Sprache: Deutsch"), until:performance.now() + 2500 };
@@ -1583,9 +1576,7 @@ async function runBoot(direct) {             // direct: first page load goes str
     await sl(300); b.lines.push(b.cur); b.cur = ""; dirty(); await sl(150);
   }
   if (b !== boot) return;
-  mode = "wb"; openDisk(); busy(900);
-  if (direct && !langPicked && !reduce) langFlashT = performance.now();
-  dirty();
+  mode = "wb"; openDisk(); busy(900); dirty();
 }
 function skipBoot() { boot.skip = true; if (wake) wake(); }
 function renderBoot() {
@@ -3462,6 +3453,50 @@ function startCaves() {
   if (freeMem() < 98304) { noMem("Diamond Caves"); return; }
   kbd.blur(); DC.start(); mode = "cave"; anim();
 }
+/* ---------- the GitHub drawer: the colour switch and the public repositories, each icon a link */
+const REPOS = [                                   // label, icon, repository, comment EN / DE
+  ["faf.net",      "sysdisk", "faf.net",                 "this Workbench",           "diese Workbench"],
+  ["Workbench.git","swatch",  "workbench",               "the design system",        "das Design-System"],
+  ["iDX eGPU",     "nas",     "ugreen-idx6011-egpu-llm", "125B on a NAS + eGPU",     "125B auf NAS + eGPU"],
+  ["strata-xtx",   "gpu",   "strata-xtx",              "twice as fast on a XTX",   "doppelt so schnell"],
+  ["Mail MCP",     "mailmcp", "proton-mail-bridge-mcp",  "Proton Mail for AI",       "Proton Mail für KI"]
+];
+REPOS.forEach(r => { INFO_NOTE[r[0]] = r[3]; INFO_NOTE_DE[r[0]] = r[4]; });
+function openRepos() {
+  openWin({ id:"repos", title:"GitHub", type:"drawer", gauge:false, mem:12288, x:70 + cascade(), y:44 + cascade(), w:Math.min(372, LW - 8), h:112, cell:112,
+    rows: [3, 3],
+    icons: [ mkIcon("Workbench", "palette", toggleTheme) ].concat(REPOS.map(r => mkIcon(r[0], r[1], () => goGithub(GITHUB + "/" + r[2])))) });
+}
+ICON.swatch = makeIcon(34, 17, g => {          // a colour sample card: the design system
+  g.rect(1, 1, 32, 15, 2);                       // shadow
+  g.rect(0, 0, 32, 15, 1); g.frame(0, 0, 32, 15, 2);
+  [[3, 3], [12, 1], [21, 0]].forEach(([x, c]) => { g.rect(x, 2, 8, 7, c === 0 ? 0 : c); g.frame(x, 2, 8, 7, 2); });
+  g.rect(3, 11, 12, 1, 2); g.rect(3, 13, 20, 1, 2); g.rect(25, 11, 4, 3, 3);
+});
+ICON.gpu = makeIcon(38, 17, g => {             // a graphics card with two fans, bracket and edge connector
+  g.rect(0, 0, 3, 15, 3); g.frame(0, 0, 3, 15, 2);
+  g.rect(3, 1, 34, 12, 1); g.frame(3, 1, 34, 12, 2);
+  for (const cx of [12, 28]) {
+    g.ell(cx, 7, 6, 4, 2); g.ell(cx, 7, 5, 3, 0);
+    g.line(cx - 4, 7, cx + 4, 7, 1); g.line(cx, 4, cx, 10, 1); g.line(cx - 3, 5, cx + 3, 9, 1); g.line(cx - 3, 9, cx + 3, 5, 1);
+    g.ell(cx, 7, 1, 1, 3);
+  }
+  for (let x = 8; x < 33; x += 2) g.rect(x, 13, 1, 3, 3);
+  g.rect(7, 16, 27, 1, 2);
+});
+ICON.nas = makeIcon(30, 19, g => {             // a NAS: four drive bays, status lights, a cable to the eGPU
+  g.rect(1, 1, 25, 17, 2);
+  g.rect(0, 0, 25, 17, 1); g.frame(0, 0, 25, 17, 2);
+  for (let i = 0; i < 4; i++) { const x = 3 + i * 5; g.rect(x, 2, 4, 10, 0); g.frame(x, 2, 4, 10, 2); g.rect(x + 1, 10, 2, 1, 3); }
+  g.rect(3, 14, 3, 1, 3); g.rect(8, 14, 3, 1, 2); g.rect(13, 14, 3, 1, 2);
+  g.line(25, 8, 29, 8, 3); g.line(29, 8, 29, 18, 3);
+});
+ICON.mailmcp = makeIcon(34, 19, g => {         // an envelope under a bridge: Proton Mail Bridge for language models
+  g.line(0, 6, 33, 6, 3); g.line(0, 7, 33, 7, 3);
+  for (let x = 1; x < 33; x++) { const y = Math.round(6 - 5 * Math.sin(Math.PI * x / 33)); g.px(x, y, 3); if (x % 4 === 0) g.line(x, y, x, 6, 3); }
+  g.rect(5, 8, 24, 11, 1); g.frame(5, 8, 24, 11, 2);
+  g.line(5, 8, 17, 14, 2); g.line(28, 8, 17, 14, 2);
+});
 function openGames() {
   openWin({ id:"games", title:"Games", type:"drawer", gauge:false, mem:12288, x:90 + cascade(), y:60 + cascade(), w:270, h:64,
     icons: [ mkIcon("Caves", "caves", () => startCaves()), mkIcon("Bitlings", "bits", () => startBits()), mkIcon("Elite", "elite", () => picShow("elite")) ] });

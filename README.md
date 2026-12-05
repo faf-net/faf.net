@@ -27,9 +27,10 @@ wide). No frameworks, no build step, no trackers.
 
 ```
  Desktop   faf.net · RAM DISK · DF1:NDOS
- faf.net   About · PGP Key · Workbench
+ faf.net   About · PGP Key · GitHub (drawer)
            System · Utilities · Games
            GitHub · Local AI · Trashcan
+ GitHub    Workbench · faf.net · Workbench.git · iDX eGPU · strata-xtx · Mail MCP
  Trashcan  Windows95.exe
  System    Kickstart · Shell · Clock · Prefs
  Utilities X-Copy · VirusX · SysInfo · SCA-Virus · ByteBandit · Calculator
@@ -39,7 +40,8 @@ wide). No frameworks, no build step, no trackers.
 - **Workbench:** drag, resize, close and depth-arrange windows; select icons (complement
   colours, drawers slide open) and open them with a double-click; right-click menu (touch: tap
   the title bar) with Clean Up, Version and more; the Amiga pointer including the "Zz" cloud.
-- **Palette:** the "Workbench" icon switches the four colour registers between the original
+- **GitHub drawer:** every public repository as an icon that opens it on GitHub.
+- **Palette:** the "Workbench" icon in the GitHub drawer switches the four colour registers between the original
   1.3 colours and **Workbench Design 1.0** — a personal design system in warm, muted colours
   with a single amber accent, named after the Amiga's operating system
   ([faf-net/workbench](https://github.com/faf-net/workbench)).
@@ -47,7 +49,7 @@ wide). No frameworks, no build step, no trackers.
   switches every Workbench text (menus, window titles, icon labels, requesters, About, Info,
   Shell messages); so do *Special → Deutsch/English* and `lang de|en` in the Shell. The choice
   is kept in the browser; first visits follow the browser language, `?lang=de` or `?lang=en`
-  forces one. Until a visitor has used the switch once, it flashes three times after loading. Boot text, Guru, viruses, X-Copy and the games stay in their original English.
+  forces one. Boot text, Guru, viruses, X-Copy and the games stay in their original English.
 - **Memory like an A500 with 512K chip RAM:** windows cost memory; when it runs low you get
   "Not enough memory", and on the third attempt in a row a Guru Meditation.
 - **AmigaShell:** `help`, `dir`, `info`, `avail`, `date`, `type about`, `version`, `xcopy`,
