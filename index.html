@@ -1646,7 +1646,7 @@ function renderWB() {
   const now = performance.now();
   if (titleMsg && now > titleMsg.until) titleMsg = null;
   fill(0, 0, LW, 10, WH);
-  const tx0 = langX() + LANG_W + 6, room = Math.floor((LW - 53 - 8 - tx0) / 8);   // characters between the language and depth gadgets
+  const tx0 = langX() + LANG_W + 18, room = Math.floor((LW - 53 - 8 - tx0) / 8);   // characters between the language and depth gadgets
   const bar = (lang === "de"
     ? ["faf.net Workbench.    " + nfmt(freeMem()) + " Bytes frei", "faf.net Workbench. " + nfmt(freeMem()) + " frei", "faf.net Workbench."]
     : ["faf.net Workbench release.    " + freeMem() + " free memory", "faf.net Workbench release. " + freeMem(), "faf.net Workbench release.", "faf.net Workbench"]).find(s => s.length <= room) || "faf.net";
