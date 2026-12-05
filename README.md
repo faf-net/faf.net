@@ -27,9 +27,9 @@ wide). No frameworks, no build step, no trackers.
 
 ```
  Desktop   faf.net · RAM DISK · DF1:NDOS
- faf.net   About · GitHub · Workbench
+ faf.net   About · PGP Key · Workbench
            System · Utilities · Games
-           PGP Key · Trashcan
+           GitHub · Local AI · Trashcan
  Trashcan  Windows95.exe
  System    Kickstart · Shell · Clock · Prefs
  Utilities X-Copy · VirusX · SysInfo · SCA-Virus · ByteBandit · Calculator
