@@ -875,10 +875,10 @@ const cascade = () => wins.length * 14;
 function openDisk(id = "disk") {
   openWin({ id, title:"faf.net", type:"drawer", gauge:true, fill:.79, mem:18432,
     x: (LW < 520 ? 6 : Math.floor(LW * .1)) + (id === "disk" ? 0 : 24), y: 22 + (id === "disk" ? 0 : 16), w: 278, h: 136,
-    rows: [3, 3, 2],                          // About · PGP Key · Local AI / System · Utilities · Games / GitHub (drawer) · – · Trashcan
+    rows: [3, 3, 2],                          // About · PGP Key · Local AI / System · Utilities · GitHub (drawer) / Games · – · Trashcan
     icons: [ mkIcon("About", "doc", openAbout), mkIcon("PGP Key", "pgp", () => openPGP()), mkIcon("Local AI", "ki", goKI),
-             mkIcon("System", "drawer", openSystem), mkIcon("Utilities", "drawer", openUtil), mkIcon("Games", "drawer", openGames),
-             mkIcon("GitHub", "drawer", openRepos), Object.assign(mkIcon("Trashcan", "trash", openTrash), { col:2 }) ] });   // the Trashcan sits in the right-hand column
+             mkIcon("System", "drawer", openSystem), mkIcon("Utilities", "drawer", openUtil), mkIcon("GitHub", "drawer", openRepos),
+             mkIcon("Games", "drawer", openGames), Object.assign(mkIcon("Trashcan", "trash", openTrash), { col:2 }) ] });   // the Trashcan sits in the right-hand column
 }
 function openSystem() {
   openWin({ id:"system", title:"System", type:"drawer", gauge:false, mem:12288, x:50 + cascade(), y:40 + cascade(), w:Math.min(430, LW - 20), h:64,
