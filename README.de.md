@@ -14,7 +14,7 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
 | `index.html` | die Workbench (HTML/CSS/JS inline, Topaz-8 eingebettet) |
 | `kickstart13.png` | die Workbench-1.3-Diskette mit Hand, im Fenster „Kickstart 1.3“ |
 | `tut.png` | das Deluxe-Paint-Bild „King Tut“ (Avril Harrison, 1985), als Textgrafik zu sehen über das Icon „King Tut“ in der Schublade System |
-| `elite.png` | das Triple-Elite-Rangabzeichen aus Elite Dangerous (wie auf chevron.space), als Textgrafik zu sehen über das Icon „Elite“ in der Schublade Games |
+| `elite.png` | das Triple-Elite-Rangabzeichen aus Elite Dangerous, als Textgrafik zu sehen über das Icon „Elite“ in der Schublade Games |
 | `favicon.svg`, `favicon.ico`, `og.png` | das Disketten-Symbol für den Browser-Tab und das Vorschaubild für geteilte Links |
 | `404.html` | die Seite für Adressen, die es nicht gibt: eine Guru Meditation |
 | `sitemap.xml`, `robots.txt`, `.htaccess` | Sitemap, Regeln für Suchmaschinen und die Serverregeln (ein Hostname, Kompression, Caching, Sicherheits-Header) |
