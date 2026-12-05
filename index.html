@@ -3494,27 +3494,25 @@ const chip = word => makeIcon(38, 20, g => {  // a chip with "KI" or "AI" on it:
 });
 const ICON_KI = { de: chip("KI"), en: chip("AI") };
 ICON.ki = ICON_KI[lang];
-ICON.pgp = makeIcon(30, 20, g => g.bits([          // an upright padlock: white shackle, orange body with a light edge, keyhole
-  "             2222             ",
-  "         221111111122         ",
-  "       2111222222221112       ",
-  "      21122        22112      ",
-  "     21122          22112     ",
-  "     2112            2112     ",
-  "     2112            2112     ",
-  "     2112            2112     ",
-  "   222222222222222222222222   ",
-  "  21111111111111111111111112  ",
-  "  21333333333333333333333332  ",
-  "  21333333333222233333333332  ",
-  "  21333333332222223333333332  ",
-  "  21333333333222233333333332  ",
-  "  21333333333322333333333332  ",
-  "  21333333333322333333333332  ",
-  "  21333333333322333333333332  ",
-  "  21333333333333333333333332  ",
-  "  21333333333333333333333332  ",
-  "   222222222222222222222222   " ]));
+ICON.pgp = makeIcon(34, 22, g => {           // the old PGP padlock, tipped over a little
+  const a = -0.2, ca = Math.cos(a), sa = Math.sin(a);
+  for (let y = 0; y < 22; y++) for (let x = 0; x < 34; x++) {
+    const dx = x + .5 - 18, dy = (y + .5 - 13.5) * 2;                    // hires: a line is twice as tall as wide
+    const u = ca * dx + sa * dy, v = -sa * dx + ca * dy;                 // the lock's own axes
+    let c = 4;
+    if (Math.abs(u) <= 12.5 && Math.abs(v) <= 9.5) {                     // body
+      const d = Math.hypot(u, v * 1.1);
+      c = Math.abs(u) > 11 || Math.abs(v) > 7.6 ? 2
+        : d < 5.2 ? (d > 4 ? 2 : (Math.abs(u) < 1 && v > -1 && v < 3.2) || Math.hypot(u, v + 1) < 1.6 ? 2 : 3)   // disc, keyhole
+        : Math.abs(u) > 6.2 && Math.abs(v) < 4.5 ? (((x + y) & 1) ? 2 : 1)   // the dotted grips
+        : 1;
+    } else if (v < -9.5) {                                               // shackle
+      const r = v < -14 ? Math.hypot(u, v + 14) : Math.abs(u);
+      if (r > 5.2 && r < 10) c = r < 6.6 || r > 8.6 ? 2 : 1;
+    }
+    g.px(x, y, c);
+  }
+});
 const PGP_ARMOR = [
   "-----BEGIN PGP PUBLIC KEY BLOCK-----",
   "",
