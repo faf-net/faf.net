@@ -842,7 +842,8 @@ function layoutIcons(w) {
   let y = 4;
   rows.forEach(row => {                         // each row as tall as its tallest icon: labels on one line
     const slot = Math.max(14, ...row.map(ic => ICON[ic.img].h));
-    row.forEach((ic, k) => { ic.cx = 4 + (cell >> 1) + k * cell; ic.y = y; ic.slot = slot; });
+    row.forEach((ic, k) => { ic.cx = 4 + (cell >> 1) + (ic.col ?? k) * cell;   // col: a fixed column, gaps allowed
+      ic.y = y; ic.slot = slot; });
     y += slot + 14;
   });
 }
@@ -874,10 +875,10 @@ const cascade = () => wins.length * 14;
 function openDisk(id = "disk") {
   openWin({ id, title:"faf.net", type:"drawer", gauge:true, fill:.79, mem:18432,
     x: (LW < 520 ? 6 : Math.floor(LW * .1)) + (id === "disk" ? 0 : 24), y: 22 + (id === "disk" ? 0 : 16), w: 278, h: 136,
-    rows: [3, 3, 2],                          // About · PGP Key · GitHub (drawer) / System · Utilities · Games / Local AI · Trashcan
-    icons: [ mkIcon("About", "doc", openAbout), mkIcon("PGP Key", "pgp", () => openPGP()), mkIcon("GitHub", "drawer", openRepos),
+    rows: [3, 3, 2],                          // About · PGP Key · Local AI / System · Utilities · Games / GitHub (drawer) · – · Trashcan
+    icons: [ mkIcon("About", "doc", openAbout), mkIcon("PGP Key", "pgp", () => openPGP()), mkIcon("Local AI", "ki", goKI),
              mkIcon("System", "drawer", openSystem), mkIcon("Utilities", "drawer", openUtil), mkIcon("Games", "drawer", openGames),
-             mkIcon("Local AI", "ki", goKI), mkIcon("Trashcan", "trash", openTrash) ] });
+             mkIcon("GitHub", "drawer", openRepos), Object.assign(mkIcon("Trashcan", "trash", openTrash), { col:2 }) ] });   // the Trashcan sits in the right-hand column
 }
 function openSystem() {
   openWin({ id:"system", title:"System", type:"drawer", gauge:false, mem:12288, x:50 + cascade(), y:40 + cascade(), w:Math.min(430, LW - 20), h:64,
