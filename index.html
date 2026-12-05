@@ -874,10 +874,10 @@ const cascade = () => wins.length * 14;
 function openDisk(id = "disk") {
   openWin({ id, title:"faf.net", type:"drawer", gauge:true, fill:.79, mem:18432,
     x: (LW < 520 ? 6 : Math.floor(LW * .1)) + (id === "disk" ? 0 : 24), y: 22 + (id === "disk" ? 0 : 16), w: 278, h: 136,
-    rows: [3, 3, 3],                          // About · PGP Key · GitHub (drawer) / System · Utilities · Games / GitHub · Local AI · Trashcan
+    rows: [3, 3, 2],                          // About · PGP Key · GitHub (drawer) / System · Utilities · Games / Local AI · Trashcan
     icons: [ mkIcon("About", "doc", openAbout), mkIcon("PGP Key", "pgp", () => openPGP()), mkIcon("GitHub", "drawer", openRepos),
              mkIcon("System", "drawer", openSystem), mkIcon("Utilities", "drawer", openUtil), mkIcon("Games", "drawer", openGames),
-             mkIcon("GitHub", "github", () => goGithub()), mkIcon("Local AI", "ki", goKI), mkIcon("Trashcan", "trash", openTrash) ] });
+             mkIcon("Local AI", "ki", goKI), mkIcon("Trashcan", "trash", openTrash) ] });
 }
 function openSystem() {
   openWin({ id:"system", title:"System", type:"drawer", gauge:false, mem:12288, x:50 + cascade(), y:40 + cascade(), w:Math.min(430, LW - 20), h:64,
@@ -3461,11 +3461,12 @@ const REPOS = [                                   // label, icon, repository, co
   ["strata-xtx",   "gpu",   "strata-xtx",              "twice as fast on a XTX",   "doppelt so schnell"],
   ["Mail MCP",     "mailmcp", "proton-mail-bridge-mcp",  "Proton Mail for AI",       "Proton Mail für KI"]
 ];
+INFO_NOTE["faf-net"] = "github.com/faf-net"; INFO_NOTE_DE["faf-net"] = "github.com/faf-net";
 REPOS.forEach(r => { INFO_NOTE[r[0]] = r[3]; INFO_NOTE_DE[r[0]] = r[4]; });
 function openRepos() {
-  openWin({ id:"repos", title:"GitHub", type:"drawer", gauge:false, mem:12288, x:70 + cascade(), y:44 + cascade(), w:Math.min(372, LW - 8), h:112, cell:112,
-    rows: [3, 3],
-    icons: [ mkIcon("Workbench", "palette", toggleTheme) ].concat(REPOS.map(r => mkIcon(r[0], r[1], () => goGithub(GITHUB + "/" + r[2])))) });
+  openWin({ id:"repos", title:"GitHub", type:"drawer", gauge:false, mem:12288, x:70 + cascade(), y:44 + cascade(), w:Math.min(372, LW - 8), h:150, cell:112,
+    rows: [2, 3, 2],                            // colours and profile on top, the repositories below
+    icons: [ mkIcon("Workbench", "palette", toggleTheme), mkIcon("faf-net", "github", () => goGithub()) ].concat(REPOS.map(r => mkIcon(r[0], r[1], () => goGithub(GITHUB + "/" + r[2])))) });
 }
 ICON.swatch = makeIcon(34, 17, g => {          // a colour sample card: the design system
   g.rect(1, 1, 32, 15, 2);                       // shadow
