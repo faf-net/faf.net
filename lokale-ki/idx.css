@@ -1,0 +1,280 @@
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/atkinson-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/atkinson-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("fonts/atkinson-700.woff2") format("woff2");font-weight:700 800;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-700.woff2") format("woff2");font-weight:500 700;font-style:normal;font-display:swap}
+:root{--grund:#1a1918;--panel:#232120;--panel-2:#2b2827;--linie:#3a3634;--rille:#151413;--schrift:#e9e3d8;--gedaempft:#a49c90;--schwach:#6f6961;--fett:#f5f1eb;--bernstein:#cc9166;--salbei:#93a373;--stahl:#7d97ab;--gold:#c7a854;--rose:#c07f73;--malve:#b1899b;--petrol:#7fa79f;--on-bernstein:#1a1918;--fokus:{stahl};--rand-bedien:#787269;--feld:{rille};--knopf-hover:{status-bernstein};--marker-bernstein:#47372c;--marker-salbei:#383c2f;--marker-gold:#453d27;--marker-rose:#44322f;--marker-stahl:#33383d;--dezent-bernstein:#3e3128;--dezent-salbei:#32352a;--dezent-gold:#3d3624;--dezent-rose:#3b2d2a;--dezent-stahl:#2e3235;--band-bernstein:#554132;--band-salbei:#424736;--band-gold:#53482c;--band-rose:#513b36;--band-stahl:#3b4349;--marker-petrol:#2d3d3a;--marker-malve:#403539;--band-petrol:#3b4845;--band-malve:#4c3e43;--dezent-petrol:#2e3533;--dezent-malve:#382f32;--pille-salbei:#3e4233;--pille-bernstein:#4f3d2f;--pille-gold:#4e442a;--pille-rose:#4c3833;--pille-stahl:#383f44;--status-salbei:#adbb8e;--status-gold:#ddc274;--status-rose:#d69a8d;--status-bernstein:#e0a87f;--status-stahl:#9ab2c4;--schein-rose:#c07f734d;--schein-bernstein:#cc91664d;--schein-wort-rose:#e8b1a5;--schein-wort-bernstein:#f0bf9a;--schimmer-schrift:#c0b8ab;--schimmer-bernstein:#e0a87f;--schimmer-gold:#dcc37a;--schimmer-stahl:#9db3c4;--ansi-hell-rose:#d69a8d;--ansi-hell-salbei:#adbb8e;--ansi-hell-gold:#ddc274;--ansi-hell-stahl:#9ab2c4;--ansi-hell-malve:#c9a3b4;--ansi-hell-petrol:#9bc0b8;--diagramm-reihe:{stahl};--diagramm-hervorhebung:{bernstein};--diagramm-1:{bernstein};--diagramm-2:{stahl};--diagramm-3:{petrol};--diagramm-4:{gold};--textgrafik-grund-1:#0d0c0b;--textgrafik-grund-2:#151413;--textgrafik-grund-3:#1a1918;--textgrafik-grund-4:#232120;--textgrafik-grund-5:#2b2827;--textgrafik-grund-6:#3a3634;--textgrafik-grund-7:#4f4a46;--textgrafik-grund-8:#6f6961;--textgrafik-grund-9:#a49c90;--textgrafik-grund-10:#e9e3d8;--textgrafik-grund-11:#f5f1eb;--textgrafik-bernstein-1:#3e2a1c;--textgrafik-bernstein-2:#6b4a30;--textgrafik-bernstein-3:#9a6b45;--textgrafik-bernstein-4:#cc9166;--textgrafik-bernstein-5:#e3b48e;--textgrafik-bernstein-6:#f3d6bb;--textgrafik-salbei-1:#2a3020;--textgrafik-salbei-2:#4a5638;--textgrafik-salbei-3:#6e7d52;--textgrafik-salbei-4:#93a373;--textgrafik-salbei-5:#bccaa0;--textgrafik-stahl-1:#1f2a33;--textgrafik-stahl-2:#3a4c5a;--textgrafik-stahl-3:#5a7385;--textgrafik-stahl-4:#7d97ab;--textgrafik-stahl-5:#a9bfcf;--textgrafik-gold-1:#3a3016;--textgrafik-gold-2:#6a5a26;--textgrafik-gold-3:#9a843c;--textgrafik-gold-4:#c7a854;--textgrafik-gold-5:#e4cd85;--textgrafik-rose-1:#3a1f1b;--textgrafik-rose-2:#6a3a33;--textgrafik-rose-3:#9a5b50;--textgrafik-rose-4:#c07f73;--textgrafik-rose-5:#deaca2;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--grund:#efeae1;--panel:#f7f3ec;--panel-2:#ece6db;--linie:#d3cabb;--rille:#e2dbcf;--schrift:#2a2724;--gedaempft:#6a6258;--schwach:#8b8377;--fett:#171512;--bernstein:#975b34;--salbei:#5e7040;--stahl:#456579;--gold:#7e6820;--rose:#9c4d40;--malve:#8c5c72;--petrol:#4e716a;--on-bernstein:#f7f3ec;--fokus:{stahl};--rand-bedien:#817a6f;--feld:{panel};--knopf-hover:{status-bernstein};--marker-bernstein:#d9c6b6;--marker-salbei:#cbccb9;--marker-gold:#d3cab1;--marker-rose:#dac3b9;--marker-stahl:#c5c9c7;--dezent-bernstein:#ddcdbe;--dezent-salbei:#d2d2c1;--dezent-gold:#d8d0ba;--dezent-rose:#decbc1;--dezent-stahl:#cdcfcc;--band-bernstein:#d2bba8;--band-salbei:#bfc2ac;--band-gold:#cabfa1;--band-rose:#d4b6ac;--band-stahl:#b7bebf;--marker-petrol:#c7ccc3;--marker-malve:#d6c7c5;--band-petrol:#bac2ba;--band-malve:#cebbbc;--dezent-petrol:#cfd2c9;--dezent-malve:#dbcecb;--pille-salbei:#c3c5b1;--pille-bernstein:#d5bfad;--pille-gold:#cdc3a7;--pille-rose:#d6bbb1;--pille-stahl:#bcc2c2;--status-salbei:#485530;--status-gold:#5f4e18;--status-rose:#7a3c32;--status-bernstein:#734528;--status-stahl:#385262;--schein-rose:#9c4d4000;--schein-bernstein:#975b3400;--schein-wort-rose:#7a3c32;--schein-wort-bernstein:#734528;--schimmer-schrift:#a49c90;--schimmer-bernstein:#cc9166;--schimmer-gold:#c7a854;--schimmer-stahl:#7d97ab;--ansi-hell-rose:#d69a8d;--ansi-hell-salbei:#adbb8e;--ansi-hell-gold:#ddc274;--ansi-hell-stahl:#9ab2c4;--ansi-hell-malve:#c9a3b4;--ansi-hell-petrol:#9bc0b8;--diagramm-reihe:{stahl};--diagramm-hervorhebung:{bernstein};--diagramm-1:{bernstein};--diagramm-2:{stahl};--diagramm-3:{petrol};--diagramm-4:{gold};--textgrafik-grund-1:#0d0c0b;--textgrafik-grund-2:#151413;--textgrafik-grund-3:#1a1918;--textgrafik-grund-4:#232120;--textgrafik-grund-5:#2b2827;--textgrafik-grund-6:#3a3634;--textgrafik-grund-7:#4f4a46;--textgrafik-grund-8:#6f6961;--textgrafik-grund-9:#a49c90;--textgrafik-grund-10:#e9e3d8;--textgrafik-grund-11:#f5f1eb;--textgrafik-bernstein-1:#3e2a1c;--textgrafik-bernstein-2:#6b4a30;--textgrafik-bernstein-3:#9a6b45;--textgrafik-bernstein-4:#cc9166;--textgrafik-bernstein-5:#e3b48e;--textgrafik-bernstein-6:#f3d6bb;--textgrafik-salbei-1:#2a3020;--textgrafik-salbei-2:#4a5638;--textgrafik-salbei-3:#6e7d52;--textgrafik-salbei-4:#93a373;--textgrafik-salbei-5:#bccaa0;--textgrafik-stahl-1:#1f2a33;--textgrafik-stahl-2:#3a4c5a;--textgrafik-stahl-3:#5a7385;--textgrafik-stahl-4:#7d97ab;--textgrafik-stahl-5:#a9bfcf;--textgrafik-gold-1:#3a3016;--textgrafik-gold-2:#6a5a26;--textgrafik-gold-3:#9a843c;--textgrafik-gold-4:#c7a854;--textgrafik-gold-5:#e4cd85;--textgrafik-rose-1:#3a1f1b;--textgrafik-rose-2:#6a3a33;--textgrafik-rose-3:#9a5b50;--textgrafik-rose-4:#c07f73;--textgrafik-rose-5:#deaca2;color-scheme:light}}
+@media print{:root{--grund:#efeae1;--panel:#f7f3ec;--panel-2:#ece6db;--linie:#d3cabb;--rille:#e2dbcf;--schrift:#2a2724;--gedaempft:#6a6258;--schwach:#8b8377;--fett:#171512;--bernstein:#975b34;--salbei:#5e7040;--stahl:#456579;--gold:#7e6820;--rose:#9c4d40;--malve:#8c5c72;--petrol:#4e716a;--on-bernstein:#f7f3ec;--fokus:{stahl};--rand-bedien:#817a6f;--feld:{panel};--knopf-hover:{status-bernstein};--marker-bernstein:#d9c6b6;--marker-salbei:#cbccb9;--marker-gold:#d3cab1;--marker-rose:#dac3b9;--marker-stahl:#c5c9c7;--dezent-bernstein:#ddcdbe;--dezent-salbei:#d2d2c1;--dezent-gold:#d8d0ba;--dezent-rose:#decbc1;--dezent-stahl:#cdcfcc;--band-bernstein:#d2bba8;--band-salbei:#bfc2ac;--band-gold:#cabfa1;--band-rose:#d4b6ac;--band-stahl:#b7bebf;--marker-petrol:#c7ccc3;--marker-malve:#d6c7c5;--band-petrol:#bac2ba;--band-malve:#cebbbc;--dezent-petrol:#cfd2c9;--dezent-malve:#dbcecb;--pille-salbei:#c3c5b1;--pille-bernstein:#d5bfad;--pille-gold:#cdc3a7;--pille-rose:#d6bbb1;--pille-stahl:#bcc2c2;--status-salbei:#485530;--status-gold:#5f4e18;--status-rose:#7a3c32;--status-bernstein:#734528;--status-stahl:#385262;--schein-rose:#9c4d4000;--schein-bernstein:#975b3400;--schein-wort-rose:#7a3c32;--schein-wort-bernstein:#734528;--schimmer-schrift:#a49c90;--schimmer-bernstein:#cc9166;--schimmer-gold:#c7a854;--schimmer-stahl:#7d97ab;--ansi-hell-rose:#d69a8d;--ansi-hell-salbei:#adbb8e;--ansi-hell-gold:#ddc274;--ansi-hell-stahl:#9ab2c4;--ansi-hell-malve:#c9a3b4;--ansi-hell-petrol:#9bc0b8;--diagramm-reihe:{stahl};--diagramm-hervorhebung:{bernstein};--diagramm-1:{bernstein};--diagramm-2:{stahl};--diagramm-3:{petrol};--diagramm-4:{gold};--textgrafik-grund-1:#0d0c0b;--textgrafik-grund-2:#151413;--textgrafik-grund-3:#1a1918;--textgrafik-grund-4:#232120;--textgrafik-grund-5:#2b2827;--textgrafik-grund-6:#3a3634;--textgrafik-grund-7:#4f4a46;--textgrafik-grund-8:#6f6961;--textgrafik-grund-9:#a49c90;--textgrafik-grund-10:#e9e3d8;--textgrafik-grund-11:#f5f1eb;--textgrafik-bernstein-1:#3e2a1c;--textgrafik-bernstein-2:#6b4a30;--textgrafik-bernstein-3:#9a6b45;--textgrafik-bernstein-4:#cc9166;--textgrafik-bernstein-5:#e3b48e;--textgrafik-bernstein-6:#f3d6bb;--textgrafik-salbei-1:#2a3020;--textgrafik-salbei-2:#4a5638;--textgrafik-salbei-3:#6e7d52;--textgrafik-salbei-4:#93a373;--textgrafik-salbei-5:#bccaa0;--textgrafik-stahl-1:#1f2a33;--textgrafik-stahl-2:#3a4c5a;--textgrafik-stahl-3:#5a7385;--textgrafik-stahl-4:#7d97ab;--textgrafik-stahl-5:#a9bfcf;--textgrafik-gold-1:#3a3016;--textgrafik-gold-2:#6a5a26;--textgrafik-gold-3:#9a843c;--textgrafik-gold-4:#c7a854;--textgrafik-gold-5:#e4cd85;--textgrafik-rose-1:#3a1f1b;--textgrafik-rose-2:#6a3a33;--textgrafik-rose-3:#9a5b50;--textgrafik-rose-4:#c07f73;--textgrafik-rose-5:#deaca2;}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--grund);color:var(--schrift);font:16px/1.65 "Atkinson Hyperlegible Next","Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--bernstein);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--fett)}
+a:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:3px}
+b,strong{color:var(--fett);font-weight:700}
+main,.kopf,footer{max-width:1080px;margin:0 auto;padding:0 24px}
+.kopf{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-top:20px;padding-bottom:16px;border-bottom:1px solid var(--linie);font:13px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.marke{color:var(--fett);text-decoration:none;font-weight:700}
+.marke .cursor{color:var(--bernstein);margin-left:2px;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.marke .cursor{animation:none}html{scroll-behavior:auto}}
+.kopf nav{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1}
+.kopf nav a{color:var(--gedaempft);text-decoration:none}
+.kopf nav a:hover{color:var(--bernstein)}
+.sprache{color:var(--gedaempft)}
+.auftakt{padding:64px 0 16px}
+.dach,.nr{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gedaempft)}
+h1{font:400 clamp(40px,6.4vw,72px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;color:var(--fett);margin:12px 0 24px;max-width:22ch}
+h1 .unter{display:block;font-size:.5em;line-height:1.2;letter-spacing:0;color:var(--gedaempft);margin-top:6px}
+h2{font:400 clamp(28px,3.6vw,40px)/1.12 "Instrument Serif",Georgia,serif;letter-spacing:-.015em;color:var(--fett);margin:4px 0 16px}
+h3{font:600 19px/1.3 "Atkinson Hyperlegible Next",sans-serif;color:var(--fett);margin:0 0 4px}
+p{max-width:72ch;margin:0 0 16px}
+.vorspann{font-size:19px;line-height:1.55;max-width:66ch;color:var(--schrift)}
+section{padding:56px 0 8px;border-top:1px solid var(--linie);margin-top:40px}
+section.auftakt{border-top:0;margin-top:0}
+.nr{color:var(--bernstein)}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:32px 0}
+.kachel{background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:16px}
+.kachel .wert{font:700 34px/1.1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--fett);letter-spacing:-.02em}
+.kachel.haupt .wert{color:var(--bernstein)}
+.kachel .was{font-weight:600;color:var(--fett);margin-top:8px;line-height:1.3}
+.kachel .neben{font-size:13px;color:var(--gedaempft);line-height:1.4;margin-top:4px}
+.plan{font:13px/1.55 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft);background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:16px 20px;overflow-x:auto;margin:0 0 16px}
+.plan b{color:var(--bernstein);font-weight:700}
+.status{font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft)}
+.konsole{color:var(--status-salbei);font-weight:700;white-space:nowrap}
+.anwendungen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 24px}
+@media (max-width:820px){.anwendungen{grid-template-columns:1fr}}
+.anwendung{background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:20px}
+@media (min-width:821px){.anwendung:last-child:nth-child(3n+1){grid-column:1/-1}.anwendung:last-child:nth-child(3n+2){grid-column:span 2}}
+.anwendung p{font-size:15px;line-height:1.55;margin:8px 0 0}
+.anwendung .dach{display:block;margin-bottom:8px}
+.anwendung .mess{font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft);border-top:1px solid var(--linie);margin-top:12px;padding-top:12px}
+.anwendung .mess b{color:var(--bernstein)}
+.bild{margin:24px 0}
+.rollen{overflow-x:auto;max-width:100%}
+.bild svg{display:block;width:100%;min-width:720px;height:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 24px;font-size:15px}
+th{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft);text-align:left;padding:8px 12px;border-bottom:1px solid var(--schwach);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--linie);vertical-align:top}
+td.zahl,th:not(:first-child){text-align:right}
+table th.links{text-align:left}
+td.zahl{font:14px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;white-space:nowrap}
+.band{background:var(--dezent-rose);border-radius:6px;padding:16px 20px;max-width:none;color:var(--schrift)}
+.pille{display:inline-block;font:700 12px/1 "Atkinson Hyperlegible Next",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px 5px 9px;border-radius:0 3px 3px 0;margin-right:8px;vertical-align:2px}
+.pille.rose{background:var(--pille-rose);color:var(--status-rose);border-left:3px solid var(--rose)}
+.pille.gold{background:var(--pille-gold);color:var(--status-gold);border-left:3px solid var(--gold)}
+.band.bernstein{background:var(--dezent-bernstein);border-left:3px solid var(--bernstein);border-radius:0 6px 6px 0;padding:12px 16px;margin:0 0 24px}
+.pille.bernstein{background:var(--pille-bernstein);color:var(--status-bernstein);border-left:3px solid var(--bernstein)}
+.wege{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(264px,1fr));gap:12px;margin:8px 0 24px}
+.wege li{background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:16px}
+.wege a{font-weight:600;display:block}
+.wege span{font-size:14px;color:var(--gedaempft)}
+footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--linie);font-size:13px;color:var(--gedaempft)}
+footer p{max-width:none;margin-bottom:8px}
+@media (max-width:640px){.auftakt{padding-top:40px}section{padding-top:40px}.vorspann{font-size:17px}}
+@media print{.kopf nav,.cursor{display:none}.band,.pille{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.schritte{list-style:none;counter-reset:schritt;display:grid;grid-template-columns:repeat(auto-fit,minmax(296px,1fr));gap:12px;margin:8px 0 24px}
+.schritte li{counter-increment:schritt;background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:20px;position:relative}
+.schritte li::before{content:counter(schritt);font:700 34px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--bernstein);display:block;margin-bottom:12px}
+.schritte p{font-size:15px;line-height:1.55;margin:8px 0 12px}
+.schritte a{font-size:14px}
+
+.szene,.rahmen{position:relative;border:1px solid var(--linie);border-radius:6px;margin:32px 0 24px;background:#0d0c0b}
+.rahmen{background:var(--panel)}
+.schild{position:absolute;left:14px;top:-9px;background:var(--grund);padding:0 8px;font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;color:var(--gedaempft)}
+.szene img{display:block;width:100%;height:auto;border-radius:5px}
+.szene figcaption{position:absolute;left:22px;bottom:14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;pointer-events:none}
+.szene .name{font:italic 400 21px/1 "Instrument Serif",Georgia,serif;color:#e9e3d8}
+.szene .teile{font:500 10px/1.2 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#a49c90}
+@media (max-width:760px){.szene figcaption{position:static;padding:10px 14px 12px;border-top:1px solid #2b2827;gap:10px}.szene .name{font-size:19px}}
+.rahmen .plan{border:0;margin:0;background:transparent;padding:22px 20px 16px}
+.konsole-block{color:var(--schrift);line-height:1.6}
+.konsole-block .g{color:var(--gedaempft)}
+.konsole-block .a{color:var(--bernstein)}
+.konsole-block .s{color:var(--stahl)}
+.konsole-block .r{color:var(--schwach)}
+.konsole-block .x{color:var(--rose);font-weight:700}
+.konsole-block b{color:var(--fett)}
+.nr{display:flex;align-items:center;gap:12px}
+.nr::after{content:"";flex:1;border-top:1px dashed var(--linie)}
+section{border-top:0;margin-top:24px}
+.eof{font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;color:var(--schwach);margin-top:24px}
+.kopf{position:sticky;top:0;z-index:10;background:var(--grund)}
+section{scroll-margin-top:72px}
+@media (max-width:760px){.kopf{gap:6px 16px;padding-top:12px;padding-bottom:10px}.kopf nav{flex:1 1 100%;order:3;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.kopf nav::-webkit-scrollbar{display:none}.sprache{margin-left:auto}section{scroll-margin-top:96px}}
+@media print{.kopf{position:static}}
+/* Lesebreite: Fließtext etwas größer und breiter, damit rechts weniger Fläche leer bleibt, die Zeile aber lesbar kurz bleibt */
+body{font-size:17px}
+p{max-width:78ch}
+.vorspann{font-size:20px;max-width:70ch}
+.band{max-width:none}
+footer p{max-width:none}
+@media (max-width:640px){body{font-size:16px}.vorspann{font-size:17px}}
+/* Probe 15.11.2026: Fließtext über die volle Breite (Franks Wunsch, einmal ansehen). Rückweg: diese Zeile löschen. */
+p,.vorspann{max-width:none}
+
+h3{margin:32px 0 12px}
+.anwendung h3,.schritte h3{margin:0 0 4px}
+.regeln{white-space:pre-wrap}
+
+.kriterien{background:var(--dezent-bernstein);border-left:3px solid var(--bernstein);border-radius:0 6px 6px 0;padding:14px 18px;margin:16px 0}
+.deutsch-warnung{background:var(--dezent-rose);border-left:3px solid var(--rose);border-radius:0 6px 6px 0;padding:16px 20px;margin:16px 0 24px}
+.deutsch-warnung .titel{font-weight:700;color:var(--fett);margin-bottom:10px}
+.deutsch-warnung .dz{display:grid;grid-template-columns:minmax(140px,260px) 1fr 3ch 11ch;gap:6px 12px;align-items:center;font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:4px 0}
+.deutsch-warnung .spur{height:12px;background:var(--rille);border-radius:3px;overflow:hidden}
+.deutsch-warnung .spur i{display:block;height:100%}
+.deutsch-warnung .gut .spur i{background:var(--salbei)}
+.deutsch-warnung .schlecht .spur i{background:var(--rose)}
+.deutsch-warnung .wert{text-align:right;color:var(--fett);font-weight:700}
+.deutsch-warnung .gut .wort{color:var(--status-salbei)}
+.deutsch-warnung .schlecht .wort{color:var(--status-rose)}
+.deutsch-warnung p:last-child{margin-top:10px;font-size:14px}
+@media (max-width:640px){.deutsch-warnung .dz{grid-template-columns:1fr 3ch 10ch}.deutsch-warnung .dz .name{grid-column:1/-1}}
+
+/* Liberbench in einer Minute (08.12.2026): fünf Ziele als Messprotokoll, Grenzen in Gold */
+.pille.salbei{background:var(--pille-salbei);color:var(--status-salbei);border-left:3px solid var(--salbei)}
+[id]{scroll-margin-top:72px}
+@media (max-width:760px){[id]{scroll-margin-top:96px}}
+.auftakt .kacheln{grid-template-columns:minmax(0,360px)}
+.protokoll{position:relative;background:var(--panel);border:1px solid var(--linie);border-radius:6px;margin:32px 0 20px;padding:14px 20px 4px}
+.protokoll .kopfleiste{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft);padding:8px 0 12px;border-bottom:1px solid var(--linie)}
+.protokoll .kopfleiste b{color:var(--fett);font-weight:700}
+.kanal{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(280px,340px);grid-template-areas:"kennung inhalt anzeige";gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--linie)}
+.protokoll>.kanal:last-child{border-bottom:0}
+.kanal .kennung{grid-area:kennung;font:700 26px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--bernstein);padding-top:2px}
+.kanal .inhalt{grid-area:inhalt;min-width:0}
+.kanal .anzeige{grid-area:anzeige;min-width:0}
+.protokoll .dach2{display:block;font:500 11px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gedaempft);margin-bottom:4px}
+.protokoll h3{font:700 18px/1.3 "Atkinson Hyperlegible Next",sans-serif;color:var(--fett);margin:0 0 6px}
+.protokoll .inhalt p{font-size:15px;line-height:1.55;margin:0 0 8px;color:var(--schrift)}
+.protokoll .weiter{font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.anzeige-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;min-height:24px}
+.anzeige-kopf .pille,.zielkopf .pille{margin-right:0;white-space:nowrap}
+.messwert{font:700 22px/1 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--fett);letter-spacing:-.01em;white-space:nowrap}
+.messwert small{font-size:13px;font-weight:400;color:var(--gedaempft);letter-spacing:0;margin-left:4px}
+.skala{display:grid;grid-template-columns:7.4em minmax(0,1fr) auto;column-gap:10px;row-gap:6px;align-items:center;font:10.5px/1.3 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gedaempft)}
+.skala .titel{grid-column:1/-1;letter-spacing:.16em;margin-bottom:2px}
+.skala .name{overflow-wrap:anywhere}
+.skala .w{text-align:right;justify-self:end;color:var(--fett);font-weight:700;letter-spacing:0;text-transform:none;font-size:12px;white-space:nowrap}
+.skala .w.vgl{color:var(--schrift);font-weight:400}
+.skala .naechste{color:var(--schrift);text-transform:none;letter-spacing:0}
+.skala .spur{position:relative;height:10px;background:var(--rille);border:1px solid var(--linie)}
+.skala .spur i{position:absolute;top:-1px;bottom:-1px;display:block}
+.skala .spur .fuell{left:0;width:var(--b);background:var(--bernstein)}
+.skala .spur .fuell.vgl{background:var(--stahl)}
+.skala .spur .bereich{left:var(--von);width:calc(var(--bis) - var(--von));min-width:2px;background:var(--marker-bernstein);outline:1px solid var(--bernstein);outline-offset:-1px}
+.skala .spur .bereich.vgl{background:var(--marker-stahl);outline-color:var(--stahl)}
+.striche{position:relative;height:16px;border-top:1px solid var(--linie);margin-top:-6px}
+.striche span{position:absolute;top:0;transform:translateX(-50%);padding-top:3px;font-size:9.5px;letter-spacing:.04em;text-transform:none;color:var(--gedaempft);white-space:nowrap}
+.striche span::before{content:"";position:absolute;left:50%;top:-1px;height:4px;border-left:1px solid var(--gedaempft)}
+.striche span:first-child{transform:none}.striche span:first-child::before{left:0}
+.striche span:last-child{transform:translateX(-100%)}.striche span:last-child::before{left:auto;right:0}
+.zaehler{display:flex;flex-wrap:wrap;gap:3px;align-items:center}
+.zaehler i{display:block;width:10px;height:10px;background:var(--bernstein)}
+.zaehler i.offen{background:transparent;outline:1px dashed var(--gedaempft);outline-offset:-1px}
+.grenzwerte{background:var(--dezent-gold);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:14px 20px 8px;margin:0 0 24px}
+.grenzwerte .titel{font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--status-gold);margin:0 0 6px}
+.grenzwerte ul{list-style:none;margin:0;padding:0}
+.grenzwerte li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:8px 0;border-top:1px solid var(--linie);font-size:15px;line-height:1.55}
+.grenzwerte li:first-child{border-top:0}
+.grenzwerte .pille{margin-right:0;justify-self:start}
+.grenzwerte li a{text-decoration:none}
+.grenzwerte li a b{color:var(--fett)}
+.grenzwerte li a:hover b{color:var(--bernstein)}
+.grenzwerte .mehr{font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;margin:4px 0 6px}
+/* Kopfzeile jedes Ziel-Kapitels: dieselben Kennzahlen wie die Karte */
+.zielkopf{border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:10px 0;margin:0 0 20px}
+.zielkopf .zeile{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.zielkopf .ziel-was{font:500 11px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--gedaempft)}
+.zielkopf .hoch{margin-left:auto;font:13px/1.5 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.zielkopf p{font-size:15px;line-height:1.55;color:var(--gedaempft);margin:8px 0 0}
+.gemessen{font:13px/1.6 "JetBrains Mono",ui-monospace,Consolas,monospace;color:var(--gedaempft);border-top:1px dashed var(--linie);padding-top:10px;margin-top:24px}
+.gemessen .was{color:var(--fett);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px;margin-right:6px}
+/* Anhang: kein Ziel, optisch abgesetzt */
+.anhang-kopf{margin:72px 0 0;padding:16px 0 0;border-top:3px double var(--linie)}
+.anhang-kopf p{color:var(--gedaempft);margin:4px 0 0}
+section.anhang .nr{color:var(--gedaempft)}
+section.anhang h2{font-size:clamp(24px,3vw,32px)}
+@media (max-width:760px){
+ .protokoll{padding:14px 14px 4px}
+ .kanal{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"kennung inhalt" "anzeige anzeige";gap:14px 12px}
+ .kanal .kennung{font-size:22px}
+ .skala{grid-template-columns:6.2em minmax(0,1fr) auto;column-gap:8px}
+ .grenzwerte{padding:12px 14px 6px}
+ .grenzwerte li{grid-template-columns:1fr}
+ .zielkopf .hoch{margin-left:0}
+}
+
+/* ===== Überblick „Was ist Liberbench?“ als Haus (08.12.2026): Leitsatz, fünf Säulen, Prüfung, Alltag ===== */
+.hs-haus{display:grid;gap:14px;margin-top:20px}
+.hs-teil{display:block;position:relative;text-decoration:none;color:var(--schrift);background:var(--panel);border:1px solid var(--linie);border-radius:6px;padding:20px 22px}
+a.hs-teil:hover{border-color:var(--bernstein)}
+a.hs-teil:hover .hs-titel{text-decoration:underline;text-decoration-color:var(--bernstein);text-decoration-thickness:1px;text-underline-offset:4px}
+.hs-kopf{display:flex;align-items:baseline;gap:14px;grid-column:1/-1;margin-bottom:8px;min-width:0}
+.hs-ziffer{font:italic 400 56px/.9 "Instrument Serif",Georgia,serif;color:transparent;-webkit-text-stroke:1.4px var(--bernstein);flex:none}
+.hs-titel{font:400 34px/1.05 "Instrument Serif",Georgia,serif;color:var(--fett);letter-spacing:-.01em;white-space:nowrap;min-width:0}
+.hs-leitsatz{font:400 clamp(20px,2.95vw,34px)/1.1 "Instrument Serif",Georgia,serif;color:var(--fett);letter-spacing:-.01em;white-space:nowrap}
+.hs-leitsatz em{font-style:normal;color:var(--status-bernstein)}
+.hs-wert{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;margin-bottom:6px}
+.hs-wert b{font:700 28px/1.1 "JetBrains Mono",ui-monospace,monospace;color:var(--fett);letter-spacing:-.02em}
+.hs-wert>span{font-size:14.5px;color:var(--schrift)}
+.hs-satz{display:block;font-size:15px;line-height:1.45;color:var(--gedaempft)}
+.hs-fach{display:block;font:11px/1.45 "JetBrains Mono",ui-monospace,monospace;color:var(--gedaempft);opacity:.85;margin-top:8px}
+.hs-vgl{display:block;font-size:13px;line-height:1.4;color:var(--schrift)}
+/* Block oben */
+.hs-dach{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:18px 28px;align-items:center}
+.hs-links{display:block;min-width:0}
+.hs-nas{display:block;margin-top:14px;padding:10px 12px;background:var(--marker-salbei);border-left:3px solid var(--salbei);border-radius:0 3px 3px 0;font-size:14px;line-height:1.4}
+.hs-nas>b{display:block;font:400 22px/1.15 "Instrument Serif",Georgia,serif;color:var(--fett);margin-bottom:2px}
+.hs-nz{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;align-items:baseline}
+.hs-z{font:700 14px "JetBrains Mono",ui-monospace,monospace;color:var(--fett)}
+.hs-tg{display:block;position:relative;min-width:0}
+.hs-tg img{display:block;width:100%;height:auto;border-radius:3px;border:1px solid var(--linie)}
+.hs-geraet{position:absolute;bottom:5%;transform:translateX(-50%);font:11px/1 "JetBrains Mono",ui-monospace,monospace;color:#a49c90;white-space:nowrap}
+/* Säulen */
+.hs-saeulen{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto auto;gap:12px}
+.hs-saeule{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;padding:20px 16px;border-top:4px solid var(--bernstein);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--rille) 10px 11px),var(--panel)}
+.hs-saeule .hs-kopf{gap:10px}
+.hs-saeule .hs-ziffer{font-size:40px}
+.hs-saeule .hs-titel{font-size:clamp(21px,2.1vw,26px)}
+.hs-zone{display:block;padding:14px 0}
+.hs-zone:first-child{padding-top:0}
+.hs-zone:last-child{padding-bottom:0}
+.hs-zone+.hs-zone{border-top:1px dashed var(--linie)}
+/* Block 6 */
+.hs-fundament{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:8px 28px;align-items:start;border-top:4px solid var(--bernstein);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--rille) 10px 11px),var(--panel)}
+.hs-fork{display:block;margin-top:16px;padding:14px 16px;background:var(--marker-salbei);border-left:3px solid var(--salbei);border-radius:0 3px 3px 0}
+.hs-fork-kopf{display:block;font:700 13px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--status-salbei);margin-bottom:6px}
+.hs-fork-text{display:block;font-size:15px;line-height:1.45}
+.hs-fork-zahlen{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 4px;font-size:13px;color:var(--gedaempft)}
+.hs-fork-zahlen b{font:700 18px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--fett);margin-right:3px}
+.hs-legende{margin-top:12px}
+.hs-lg{display:flex;align-items:center;gap:8px;margin:5px 0;color:var(--schrift)}
+.hs-lg b{color:var(--fett)}
+.hs-lz{width:30px;height:10px;flex:none;color:var(--gedaempft)}
+.hs-legende i{font:700 12.5px "JetBrains Mono",ui-monospace,monospace;font-style:normal}
+.hs-f4{color:var(--bernstein)}.hs-f16{color:var(--stahl)}.hs-f32{color:var(--petrol)}
+.hs-diag{display:block;min-width:0}
+.hs-diag svg{display:block;width:100%;height:auto}
+.hs-grenzen{font-size:14px;line-height:1.55;color:var(--gedaempft);margin:-4px 0 0;max-width:none}
+.hs-gk{font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin-right:8px}
+.hs-grenzen a{color:var(--schrift);text-decoration-color:var(--rand-bedien);text-underline-offset:3px}
+/* Brücke und Block 7 */
+.hs-ermoeglicht{display:flex;align-items:center;gap:18px;margin:10px 0;font:400 clamp(26px,3vw,36px)/1 "Instrument Serif",Georgia,serif;color:var(--fett);white-space:nowrap}
+.hs-ermoeglicht::before,.hs-ermoeglicht::after{content:"";flex:1;height:2px;background:linear-gradient(to right,var(--bernstein),var(--salbei))}
+.hs-vb{color:var(--status-bernstein)}.hs-vs{color:var(--status-salbei)}
+.hs-pf{font:700 22px/1 "JetBrains Mono",ui-monospace,monospace;color:var(--salbei)}
+.hs-alltag{border-top:4px solid var(--salbei)}
+.hs-alltag-text{color:var(--schrift);font-size:15.5px;max-width:none;margin:4px 0 14px}
+.hs-aufbau{margin-bottom:20px}
+.hs-alltag .anwendungen{margin-top:0}
+@media (max-width:1020px){.hs-saeulen{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none}.hs-saeule{grid-row:auto;grid-template-rows:none}.hs-fundament{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.hs-leitsatz,.hs-fundament .hs-titel,.hs-alltag .hs-titel{white-space:normal}}
+@media (max-width:760px){.hs-dach{grid-template-columns:minmax(0,1fr)}.hs-titel{font-size:30px}}
+@media (max-width:700px){.hs-saeulen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hs-geraet{font-size:8px}.hs-ermoeglicht{white-space:normal;text-align:center;font-size:24px;gap:10px}}
+@media (max-width:480px){.hs-saeulen{grid-template-columns:minmax(0,1fr)}.hs-ziffer{font-size:48px}.hs-teil{padding:16px}}
