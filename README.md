@@ -19,7 +19,7 @@ wide). No frameworks, no build step, no trackers.
 | `404.html` | the page for addresses that do not exist: a Guru Meditation |
 | `sitemap.xml`, `robots.txt`, `.htaccess` | sitemap, crawler rules and the server rules (one host name, compression, caching, security headers) |
 | `pgpkey.asc` | the OpenPGP public key (also on keys.openpgp.org and via WKD) |
-| `lokale-ki/`, `local-ai/` | the page "Local AI on a NAS" in German and English, as served at faf.net/lokale-ki and faf.net/local-ai. Built output: the source and the generator live in [faf-net/ugreen-idx6011-egpu-llm](https://github.com/faf-net/ugreen-idx6011-egpu-llm) (`web/bau.py`), so do not edit these files here. Fonts under the SIL Open Font License, see `fonts/LIZENZ.md` in each folder. |
+| `lokale-ki/`, `local-ai/` | the page "Liberbench: Local AI on a NAS" in German and English, as served at faf.net/lokale-ki and faf.net/local-ai. Built output: the source and the generator live in [faf-net/liberbench-ugreen-idx6011](https://github.com/faf-net/liberbench-ugreen-idx6011) (`web/bau.py`), so do not edit these files here. Fonts under the SIL Open Font License, see `fonts/LIZENZ.md` in each folder. |
 
 **Deployment:** copy everything in this repository to the web root. Done.
 

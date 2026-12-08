@@ -19,7 +19,7 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
 | `404.html` | die Seite für Adressen, die es nicht gibt: eine Guru Meditation |
 | `sitemap.xml`, `robots.txt`, `.htaccess` | Sitemap, Regeln für Suchmaschinen und die Serverregeln (ein Hostname, Kompression, Caching, Sicherheits-Header) |
 | `pgpkey.asc` | der öffentliche OpenPGP-Schlüssel (auch bei keys.openpgp.org und per WKD) |
-| `lokale-ki/`, `local-ai/` | die Seite „Lokale KI auf dem NAS“ auf Deutsch und Englisch, so wie sie unter faf.net/lokale-ki und faf.net/local-ai ausgeliefert wird. Gebaute Ausgabe: Quelle und Generator liegen in [faf-net/ugreen-idx6011-egpu-llm](https://github.com/faf-net/ugreen-idx6011-egpu-llm) (`web/bau.py`), diese Dateien also nicht hier bearbeiten. Schriften unter der SIL Open Font License, siehe `fonts/LIZENZ.md` im jeweiligen Ordner. |
+| `lokale-ki/`, `local-ai/` | die Seite „Liberbench: Lokale KI auf dem NAS“ auf Deutsch und Englisch, so wie sie unter faf.net/lokale-ki und faf.net/local-ai ausgeliefert wird. Gebaute Ausgabe: Quelle und Generator liegen in [faf-net/liberbench-ugreen-idx6011](https://github.com/faf-net/liberbench-ugreen-idx6011) (`web/bau.py`), diese Dateien also nicht hier bearbeiten. Schriften unter der SIL Open Font License, siehe `fonts/LIZENZ.md` im jeweiligen Ordner. |
 
 **Deployment:** alles aus diesem Repo ins Web-Root, fertig.
 
