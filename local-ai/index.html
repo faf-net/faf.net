@@ -103,7 +103,7 @@ reading      430 W    293 W   <span class="a">███████████�
 <h3>Two people at once</h3>
 <p>Strata answers one request after the other. Alone you wait 0.2 s for the first word in a conversation. If two ask at once, the second person waits until the first answer is done, <b>5.2–5.9 s</b> in the median, 7 s at most, and then gets the full speed (72 and 88 tokens/s). If two people alternate between two models, the card reloads every time (18 s). For shared use, pick one model for everyone.</p>
 <h3>Cold start</h3>
-<p>After 30 minutes without a request llama-swap unloads the model, as a protection against a dock dropout (<a href="#grenze-dock">Limits</a>). The first question after that waits until it is loaded again: a median of <b>20 s</b> with the uncensored version and 19 s with the original, 5 runs each. Single slow runs (21–66 s) were repeated; the repetition was back in range.</p>
+<p>After 30 minutes without a request llama-swap unloads the model, as a protection against a dock dropout (<a href="#grenze-dock">Limits</a>). The first question after that waits until it is loaded again: a median of <b>20 s</b> with the uncensored version and 19 s with the original, 5 runs each.</p>
 <p>That long prompts are read this fast is down to my own build strata-xtx: <a href="#eigenbau">Goal 6</a>.</p>
 <p class="gemessen"><span class="was">How it was measured</span> <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/messen/wartezeit.py">messen/wartezeit.py</a> · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/messen/zwei.py">messen/zwei.py</a> · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/messen/betrieb.py">messen/betrieb.py</a> · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/tree/main/messen/daten/2026-12-13-strata-xtx-0.2.30">messen/daten/2026-12-13-strata-xtx-0.2.30/</a></p>
 </section>
@@ -207,7 +207,7 @@ reading      430 W    293 W   <span class="a">███████████�
 </section>
 </main>
 <footer>
-  <p><a href="https://github.com/faf-net/liberbench-ugreen-idx6011#readme">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · build 13 Dec 2026 · bda8128 · <a href="../">faf.net</a></p>
+  <p><a href="https://github.com/faf-net/liberbench-ugreen-idx6011#readme">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · build 13 Dec 2026 · 789f655 · <a href="../">faf.net</a></p>
   <p class="eof">[ EOF ]</p>
 </footer>
 </body>

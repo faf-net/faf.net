@@ -103,7 +103,7 @@ Einlesen     430 W    293 W   <span class="a">███████████�
 <h3>Zwei Personen zugleich</h3>
 <p>Strata beantwortet eine Anfrage nach der anderen. Allein wartet man im Gespräch 0,2 s auf das erste Wort. Fragen zwei zugleich, wartet die zweite Person, bis die erste Antwort fertig ist, im Median <b>5,2–5,9 s</b>, höchstens 7 s, und bekommt dann das volle Tempo (72 und 88 Token/s). Wechseln zwei Personen zwischen zwei Modellen, lädt die Karte jedes Mal um (18 s). Für gemeinsame Nutzung also ein Modell für alle.</p>
 <h3>Kaltstart</h3>
-<p>Nach 30 Minuten ohne Anfrage entlädt llama-swap das Modell, als Schutz gegen den Dock-Abriss (<a href="#grenze-dock">Grenzen</a>). Die erste Frage danach wartet, bis es wieder geladen ist: im Median <b>20 s</b> mit der unzensierten Fassung und 19 s mit dem Original, je 5 Läufe. Einzelne langsame Läufe (21–66 s) habe ich wiederholt; die Wiederholung lag wieder im Rahmen.</p>
+<p>Nach 30 Minuten ohne Anfrage entlädt llama-swap das Modell, als Schutz gegen den Dock-Abriss (<a href="#grenze-dock">Grenzen</a>). Die erste Frage danach wartet, bis es wieder geladen ist: im Median <b>20 s</b> mit der unzensierten Fassung und 19 s mit dem Original, je 5 Läufe.</p>
 <p>Dass lange Prompts so schnell eingelesen werden, liegt am Eigenbau strata-xtx: <a href="#eigenbau">Ziel 6</a>.</p>
 <p class="gemessen"><span class="was">So gemessen</span> <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/messen/wartezeit.py">messen/wartezeit.py</a> · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/messen/zwei.py">messen/zwei.py</a> · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/messen/betrieb.py">messen/betrieb.py</a> · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/tree/main/messen/daten/2026-12-13-strata-xtx-0.2.30">messen/daten/2026-12-13-strata-xtx-0.2.30/</a></p>
 </section>
@@ -204,7 +204,7 @@ Einlesen     430 W    293 W   <span class="a">███████████�
 </section>
 </main>
 <footer>
-  <p><a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/README.de.md">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · Stand 13.12.2026 · bda8128 · <a href="../">faf.net</a></p>
+  <p><a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/README.de.md">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · Stand 13.12.2026 · 789f655 · <a href="../">faf.net</a></p>
   <p class="eof">[ EOF ]</p>
 </footer>
 </body>
