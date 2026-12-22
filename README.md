@@ -38,8 +38,11 @@ wide). No frameworks, no build step, no trackers.
 ```
 
 - **Workbench:** drag, resize, close and depth-arrange windows; select icons (complement
-  colours, drawers slide open) and open them with a double-click; right-click menu (touch: tap
+  colours, drawers slide open) and open them with a double-click (touch: one tap;
+  the title bar says so until the first icon was opened); right-click menu (touch: tap
   the title bar) with Clean Up, Version and more; the Amiga pointer including the "Zz" cloud.
+- **Keyboard:** arrow keys select an icon or a button, Enter opens or presses it, Esc closes the window; Tab
+  leads on to plain links. Two fingers zoom the Workbench. Without JavaScript the page shows the links.
 - **GitHub drawer:** every public repository as an icon that opens it on GitHub.
 - **Palette:** the "Workbench" icon in the GitHub drawer switches the four colour registers between the original
   1.3 colours and **Workbench Design 1.0** — a personal design system in warm, muted colours
@@ -52,13 +55,13 @@ wide). No frameworks, no build step, no trackers.
   forces one. Boot text, Guru, viruses, X-Copy and the games stay in their original English.
 - **Memory like an A500 with 512K chip RAM:** windows cost memory; when it runs low you get
   "Not enough memory", and on the third attempt in a row a Guru Meditation.
-- **AmigaShell:** `help`, `dir`, `info`, `avail`, `date`, `type about`, `version`, `xcopy`,
+- **AmigaShell:** `help`, `ai` (the report on local AI), `dir`, `info`, `avail`, `date`, `type about`, `version`, `xcopy`,
   `virusx`, `sysinfo`, `caves`, `bitlings`, `reboot`, `sound off|on`, `lang de|en`, `guru` …
 - **Clock** with diamond markers, diamond-shaped hands and the date; the **Kickstart** picture
   in a window.
 - **X-Copy:** a recreation of the original screen (Cachet, 1988) with modes, START/END, drives
   and track grids; COPY to DF1: turns the NDOS disk into a copy.
-- **Viruses (harmless, double-click only):** **SCA** (1987) with its original message;
+- **Viruses (harmless, only when you open them):** **SCA** (1987) with its original message;
   **Byte Bandit** (1988) — the screen goes dark, the keyboard "dies", the bootblock string
   glows up. **VirusX** finds and removes both.
 - **DF1:NDOS** → the "Not a DOS disk" requester.

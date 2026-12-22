@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0055aa">
 <title>faf.net — a private website on an Amiga Workbench</title>
 <meta name="description" content="A private website dressed up as an Amiga Workbench 1.3 desktop: a field report on local AI on a NAS, open-source projects and a few old Amiga programs.">
@@ -24,8 +24,8 @@
 -->
 <style>
   html, body { margin:0; height:100%; background:#0055aa; overflow:hidden; }
-  body { touch-action:none; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
-  #scr  { position:fixed; left:0; top:0; display:block; touch-action:none;
+  body { touch-action:pinch-zoom; -webkit-user-select:none; user-select:none; -webkit-tap-highlight-color:transparent; }
+  #scr  { position:fixed; left:0; top:0; display:block; touch-action:pinch-zoom; outline:0;
           image-rendering:crisp-edges; image-rendering:pixelated; }
   #scan { position:fixed; left:0; top:0; pointer-events:none;
           background-image:linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(0,0,0,.13) 50%); }
@@ -40,14 +40,20 @@
   #pic p { margin:0; color:#a49c90; font:12px/1.4 ui-monospace,Consolas,monospace; letter-spacing:.08em; text-align:center; padding:0 12px; }
   body.mouse.xcopy #scr { cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Cpath d='M1 1 L1 17 L5 13 L8 20 L11 19 L8 12 L14 12 Z' fill='%232f6bff' stroke='%23001a66' stroke-width='1.5'/%3E%3C/svg%3E") 1 1, default; }
   .sr   { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  .sr:focus-within { width:auto; height:auto; max-width:36rem; clip:auto; overflow:visible; white-space:normal; position:fixed; left:1rem; top:3rem; z-index:7;
+          background:#fff; color:#000; border:4px solid #0055aa; outline:2px solid #fff; padding:.75rem 1rem; font:16px/1.5 ui-monospace,Consolas,monospace; }   /* reached with Tab: the links become visible */
+  .sr h1 { font-size:1.25rem; margin:0; } .sr p { margin:.5rem 0 0; }
+  .sr a { color:#0055aa; } .sr a:focus { background:#0055aa; color:#fff; outline:2px solid #ff8800; outline-offset:2px; }
+  .nojs { position:relative; color:#fff; font:16px/1.6 ui-monospace,Consolas,monospace; padding:2rem; max-width:40rem; } .nojs a { color:#fff; }
 </style>
 </head>
 <body>
-<canvas id="scr" role="img" aria-label="faf.net — a private node on the net, dressed up as an Amiga Workbench 1.3 desktop."></canvas>
+<canvas id="scr" role="application" tabindex="0" aria-label="faf.net — a private node on the net, dressed up as an Amiga Workbench 1.3 desktop. Arrow keys select an icon, Enter opens it, Escape closes the window."></canvas>
+<div class="sr" id="say" aria-live="polite"></div>
 <div id="scan"></div>
 <canvas id="xc" aria-hidden="true"></canvas>
 <div id="pic" aria-hidden="true"><canvas id="picc"></canvas><p id="pict"></p></div>
-<textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Shell input"></textarea>
+<textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" tabindex="-1" aria-label="Shell input"></textarea>
 <div class="sr" id="sr-en">
   <h1>faf.net</h1>
   <p>A private website. No company, no shop, nothing for sale. Here you find a report on running a local 125B language model on a NAS at home, open-source projects on GitHub and a few old Amiga programs.</p>
@@ -60,7 +66,13 @@
   <p>OpenPGP-Fingerabdruck: 1E27 72BA 59E0 791E 146C CB23 5F8D 266C 7127 8827</p>
   <p><a href="lokale-ki/">Lokale KI auf dem NAS</a> · <a href="local-ai/" hreflang="en">Local AI on a NAS</a> · <a href="https://github.com/faf-net">GitHub: faf-net</a> · <a href="?lang=en" hreflang="en" lang="en">English</a></p>
 </div>
-<noscript><p style="color:#fff;font:16px monospace;padding:2em">faf.net — a private node on the net. (This Workbench needs JavaScript.)</p></noscript>
+<noscript><style>#scr, #scan, #xc, #kbd, .sr { display:none; } html, body { overflow:auto; } body { -webkit-user-select:text; user-select:text; }</style>
+<div class="nojs">
+  <p>faf.net — a private node on the net. This Workbench needs JavaScript, the pages behind it do not:<br>
+  <a href="local-ai/">Local AI on a NAS</a> · <a href="https://github.com/faf-net">GitHub: faf-net</a> · <a href="pgpkey.asc">PGP key</a></p>
+  <p lang="de">faf.net — ein privater Knoten im Netz. Diese Workbench braucht JavaScript, die Seiten dahinter nicht:<br>
+  <a href="lokale-ki/">Lokale KI auf dem NAS</a> · <a href="https://github.com/faf-net">GitHub: faf-net</a> · <a href="pgpkey.asc">PGP-Schlüssel</a></p>
+</div></noscript>
 
 <script>
 /* Textgrafik: pictures as a grid of characters with a gap, few tones, ordered dither and glow */
@@ -765,6 +777,7 @@ const DE = {                                     // English → German; everythi
   "Workbench Colors":"Workbench-Farben", "This program requires":"Dieses Programm braucht", "a real computer.":"einen echten Computer.",
   "Not a DOS disk":"Keine DOS-Diskette", "in device DF1:":"in Laufwerk DF1:", "Error":"Fehler",
   // title bar messages
+  "Double-click an icon to open it":"Icons öffnen per Doppelklick", "Tap an icon to open it":"Icons öffnen per Fingertipp",
   "Welcome back to a real computer.":"Willkommen zurück an einem echten Computer.",
   "Loading Windows95.exe ... insert disk 2 of 13":"Lade Windows95.exe ... Diskette 2 von 13 einlegen",
   "Kickstart version 34.5. Workbench version 34.34":"Kickstart-Version 34.5. Workbench-Version 34.34",
@@ -1188,6 +1201,7 @@ function openCalc() {
 }
 function calcKey(e) {                              // the keyboard works too, while the Calculator is active
   if (!(mode === "wb" && active && active.id === "calc") || e.ctrlKey || e.metaKey || e.altKey) return false;
+  if (e.key === "Escape" && CL.disp === "0" && !CL.op) return false;                 // already cleared: Escape closes the window
   const k = { Enter:"=", "=":"=", Backspace:"<-", Escape:"CA", Delete:"CE", ",":"." }[e.key] || (/^[0-9.+\-*/]$/.test(e.key) ? e.key : null);
   if (!k) return false;
   calcIn(k); e.preventDefault(); dirty(); return true;
@@ -1286,8 +1300,8 @@ function applyLang() {                          // what lives outside the canvas
   D.querySelector('meta[name="description"]').content = de
     ? "Eine private Website im Gewand einer Amiga Workbench 1.3: ein Erfahrungsbericht über lokale KI auf einem NAS, Open-Source-Projekte und ein paar alte Amiga-Programme."
     : "A private website dressed up as an Amiga Workbench 1.3 desktop: a field report on local AI on a NAS, open-source projects and a few old Amiga programs.";
-  cv.setAttribute("aria-label", de ? "faf.net — ein privater Knoten im Netz, im Gewand einer Amiga Workbench 1.3."
-                                   : "faf.net — a private node on the net, dressed up as an Amiga Workbench 1.3 desktop.");
+  cv.setAttribute("aria-label", de ? "faf.net — ein privater Knoten im Netz, im Gewand einer Amiga Workbench 1.3. Pfeiltasten wählen ein Icon, Eingabe öffnet es, Escape schließt das Fenster."
+                                   : "faf.net — a private node on the net, dressed up as an Amiga Workbench 1.3 desktop. Arrow keys select an icon, Enter opens it, Escape closes the window.");
   kbd.setAttribute("aria-label", de ? "Shell-Eingabe" : "Shell input");
   const sr = D.getElementById("sr-" + lang), other = D.getElementById("sr-" + (de ? "en" : "de"));
   if (sr && other) { sr.hidden = false; other.hidden = true; }
@@ -1444,12 +1458,15 @@ function exec(raw) {
   switch (cmd) {
     case "": break;
     case "help": case "?":
+      out(L2("AI: the report on local AI", "KI: der Bericht über lokale KI"));
       out("DIR INFO DATE AVAIL VERSION ECHO TYPE");
       out("ABOUT CLOCK GITHUB PALETTE CLS ENDCLI");
       out("XCOPY VIRUSX SYSINFO CAVES PGP REBOOT SOUND");
       out("PREFS CALCULATOR BITLINGS WINDOWS95.EXE LANG"); break;
     case "dir": case "list":
-      out("     Trashcan (dir)"); out("  About     Clock     GitHub    Shell");  out("  Workbench"); break;
+      ["Games", "GitHub", "System", "Trashcan", "Utilities"].forEach(d => out("     " + tr(d) + " (dir)"));
+      out("  " + tr("About").padEnd(18) + tr("Local AI")); out("  " + tr("PGP Key")); break;
+    case "ki": case "ai": case "local-ai": case "lokale-ki": out(L2("Loading Local AI ...", "Lade Lokale KI ...")); goKI(); break;
     case "info":
       out("Unit Size  Used Free Full Errs Status   Name");
       out("DF0: 880K  1386  372  79%   0  Read/Write faf.net");
@@ -1604,6 +1621,8 @@ function renderGuru() {
 
 /* ---------- render ---------------------------------------------------- */
 function paint() {
+  const ta = mode === "wb" ? "pinch-zoom" : "none";             // two fingers zoom the Workbench, in the games they steer
+  if (cv.style.touchAction !== ta) cv.style.touchAction = ta;
   if (mode === "guru") { renderGuru(); return; }
   if (mode === "boot") { renderBoot(); drawPointer(); return; }
   if (mode === "sca") { renderSCA(); return; }
@@ -1663,8 +1682,11 @@ let raf = 0;
 function dirty() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; render(); }); }
 setInterval(dirty, 250);
 
+let sizeLater = false;
 /* ---------- sizing ---------------------------------------------------- */
 function resize() {
+  if (window.visualViewport && visualViewport.scale > 1.01) { sizeLater = true; return; }   // zoomed in with two fingers: keep the layout until the visitor is back
+  sizeLater = false;
   const dpr = window.devicePixelRatio || 1;
   const dw = Math.round(innerWidth * dpr), dh = Math.round(innerHeight * dpr);
   let k = Math.max(1, Math.round(dh / 512));
@@ -1686,6 +1708,7 @@ function resize() {
   render();
 }
 addEventListener("resize", resize);
+if (window.visualViewport) visualViewport.addEventListener("resize", () => { if (sizeLater) resize(); });
 
 /* ---------- input ----------------------------------------------------- */
 function toL(e) {
@@ -1712,15 +1735,29 @@ function hitPart(w, x, y) {
   if (x >= c.x && y >= c.y && x < c.x + c.w && y < c.y + c.h) return "content";
   return "border";
 }
-function iconDown(list, x, y, win, p) {
+// The Workbench opens icons on a double-click. Nobody has to know that: the title bar says so until the first icon was opened,
+// and on a touch screen one tap is enough.
+let hintDone = false;
+try { hintDone = localStorage.getItem("faf-hint") === "1"; } catch (_) {}
+function hint(ms, touch) {
+  if (!hintDone) titleMsg = { t:touch ? "Tap an icon to open it" : "Double-click an icon to open it", until:performance.now() + ms };
+}
+function openIcon(ic) {
+  if (!hintDone) { hintDone = true; titleMsg = null; try { localStorage.setItem("faf-hint", "1"); } catch (_) {} }
+  ic.act();
+}
+function iconDown(list, x, y, win, p, touch) {
   const ic = iconHit(list, x, y);
   deselectAll();
   if (!ic) return;
   ic.sel = true;
   const now = performance.now();
-  if (lastClick.ic === ic && now - lastClick.t < 500) { lastClick.ic = null; ic.act(); return; }
-  lastClick = { ic, t: now };
-  drag = { k:"icon", ic, win, px:p.x, py:p.y, cx:ic.cx, cy:ic.y, moved:false };
+  if (!touch) {
+    if (lastClick.ic === ic && now - lastClick.t < 500) { lastClick.ic = null; openIcon(ic); return; }
+    lastClick = { ic, t: now };
+    hint(5000);
+  }
+  drag = { k:"icon", ic, win, px:p.x, py:p.y, cx:ic.cx, cy:ic.y, moved:false, touch };
 }
 const shellActive = () => active && active.type === "shell";
 function focusKbd() { if (shellActive()) kbd.focus({ preventScroll:true }); }
@@ -1739,6 +1776,8 @@ cv.addEventListener("pointerdown", e => {
   if (mode === "boot") { skipBoot(); return; }
   if (mode === "guru") { if (e.button === 0) reboot(); return; }
   if (mode === "xcopy") { xcClick(e); return; }
+  if (!e.isPrimary) { drag = null; dirty(); return; }      // a second finger: the visitor zooms, nothing is dragged or opened
+  const touch = e.pointerType === "touch";
   try { cv.setPointerCapture(e.pointerId); } catch (_) {}
 
   if (!(menu && menu.sticky)) {
@@ -1775,7 +1814,7 @@ cv.addEventListener("pointerdown", e => {
       if (part === "close") drag = { k:"close", w };
       else if (part === "drag") drag = { k:"move", w, ox:p.x - w.x, oy:p.y - w.y, nx:w.x, ny:w.y };
       else if (part === "size") drag = { k:"size", w, ox:w.x + w.w - p.x, oy:w.y + w.h - p.y, nw:w.w, nh:w.h };
-      else if (part === "content" && w.type === "drawer") { const c = content(w); iconDown(w.icons, p.x - c.x, p.y - c.y, w, p); }
+      else if (part === "content" && w.type === "drawer") { const c = content(w); iconDown(w.icons, p.x - c.x, p.y - c.y, w, p, touch); }
       else if (part === "content" && w.type === "panel") {
         const b = panelLayout(w, content(w)).find(b => p.x >= b.x && p.x < b.x + b.w && p.y >= b.y && p.y < b.y + b.h);
         if (b) { ac(); drag = { k:"btn", w, b }; }
@@ -1784,7 +1823,7 @@ cv.addEventListener("pointerdown", e => {
       else deselectAll();
     }
   } else {
-    iconDown(deskIcons, p.x, p.y, null, p);
+    iconDown(deskIcons, p.x, p.y, null, p, touch);
   }
   if (!shellActive()) kbd.blur();
   dirty();
@@ -1809,7 +1848,7 @@ cv.addEventListener("pointermove", e => {
     else if (drag.k === "size") { drag.nw = clamp(p.x + drag.ox - w.x, 120, LW - w.x); drag.nh = clamp(p.y + drag.oy - w.y, 40, LH - w.y); }
     else if (drag.k === "icon") {
       const dx = p.x - drag.px, dy = p.y - drag.py;
-      if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+      if (Math.abs(dx) + Math.abs(dy) > (drag.touch ? 10 : 3)) drag.moved = true;   // a finger is never quite still
       if (drag.moved) { drag.ic.cx = drag.cx + dx; drag.ic.y = drag.cy + dy; }
     }
   }
@@ -1842,11 +1881,13 @@ cv.addEventListener("pointerup", e => {
       else { ic.cx = clamp(ic.cx, 16, LW - 16); ic.y = clamp(ic.y, 11, LH - 30); ic.rx = LW - ic.cx; }
       lastClick.ic = null;
     }
+    else if (drag.k === "icon" && drag.touch) { const ic = drag.ic; drag = null; openIcon(ic); }
     drag = null;
   }
   focusKbd();
   dirty();
 });
+cv.addEventListener("pointercancel", () => { if (drag && drag.k === "fn" && drag.up) drag.up({ x:-99, y:-99 }); drag = null; dirty(); });   // the browser took over, e.g. to zoom
 cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !drag) { ptr = { x:-99, y:-99 }; dirty(); } });
 
 // keyboard → shell
@@ -1876,6 +1917,56 @@ kbd.addEventListener("input", () => {
   }
   dirty();
 });
+// keyboard → icons, buttons, windows
+const say = s => { document.getElementById("say").textContent = s; };
+const isDrawer = w => !!w && w.type === "drawer";
+function selectIcon(ic) { deselectAll(); if (ic) { ic.sel = true; say(tr(ic.label)); } }
+function keyIcons() {                               // the icons in reach, in screen coordinates: the active window's, then the desktop's
+  const c = isDrawer(active) ? content(active) : null;
+  return (c ? active.icons.map(ic => ({ ic, x:c.x + ic.cx, y:c.y + ic.y + (ic.slot || 0) })) : [])
+    .concat(deskIcons.map(ic => ({ ic, x:ic.cx, y:ic.y + ICON[ic.img].h })));
+}
+function moveSel(dx, dy) {
+  const all = keyIcons(), cur = all.find(o => o.ic.sel);
+  if (!cur) { selectIcon(all[0].ic); return; }
+  let best = null, score = 1e9;
+  for (const o of all) {
+    const along = (o.x - cur.x) * dx + (o.y - cur.y) * 2 * dy, across = Math.abs((o.x - cur.x) * dy) + Math.abs((o.y - cur.y) * 2 * dx);
+    if (o === cur || along < 8 || across > along * 2) continue;
+    if (along + across * 2 < score) { score = along + across * 2; best = o; }
+  }
+  if (best) selectIcon(best.ic);
+}
+function wbKey(e) {
+  if (mode !== "wb" || picNow || menu || drag || e.ctrlKey || e.altKey || e.metaKey) return false;
+  if (e.target.closest && e.target.closest("a")) return false;                     // a focused link keeps its keys
+  if (e.key === "Escape") {
+    if (!active) return false;
+    const w = active; closeWin(w);
+    if (w.from && keyIcons().some(o => o.ic === w.from)) selectIcon(w.from); else deselectAll();
+    return true;
+  }
+  if (shellActive()) return false;
+  const dir = { ArrowLeft:[-1, 0], ArrowRight:[1, 0], ArrowUp:[0, -1], ArrowDown:[0, 1] }[e.key];
+  const btns = active && active.type === "panel" ? panelLayout(active, content(active)) : [];
+  if (btns.length) {                                // a requester: arrows pick a button, Enter presses it
+    if (dir) { const n = btns.length; active.bi = active.bi == null ? 0 : (active.bi + dir[0] + dir[1] + n) % n; say(btns[active.bi].label); return true; }
+    if ((e.key === "Enter" || e.key === " ") && !e.repeat) { if (active.bi == null) { active.bi = 0; say(btns[0].label); } else btns[active.bi].act(); return true; }
+    return false;
+  }
+  if (dir) { moveSel(dir[0], dir[1]); return true; }
+  if ((e.key === "Enter" || e.key === " ") && !e.repeat) {
+    const o = keyIcons().find(o => o.ic.sel);
+    if (!o) return false;
+    const n = wins.length;
+    openIcon(o.ic);
+    if (wins.length > n && active) { active.from = o.ic; if (isDrawer(active)) selectIcon(active.icons[0]); else say(tr(active.title)); }
+    focusKbd();
+    return true;
+  }
+  return false;
+}
+cv.addEventListener("focus", () => { if (mode === "wb" && cv.matches(":focus-visible") && !selIcon()) { selectIcon(keyIcons()[0].ic); dirty(); } });
 addEventListener("keyup", e => { if (mode === "cave") DC.key(e, false); if (mode === "bits") BT.key(e, false); });
 addEventListener("keydown", e => {
   if (calcKey(e)) return;
@@ -1889,6 +1980,7 @@ addEventListener("keydown", e => {
     e.preventDefault(); dirty(); return;
   }
   if (e.target !== kbd && modeKey(e)) return;
+  if (wbKey(e)) { e.preventDefault(); dirty(); return; }
   if (e.target === kbd || !shellActive() || mode !== "wb") return;
   if (shellKey(e)) { e.preventDefault(); }
   else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) { sh.inp += e.key; e.preventDefault(); dirty(); }
@@ -2117,10 +2209,11 @@ function drawPanel(w, c) {
   const L = w.getLines ? w.getLines() : w.lines;
   L.forEach((l, i) => { const [s, col] = Array.isArray(l) ? l : [l, WH]; text(tr(s), c.x + 6, c.y + 4 + i * 9, col); });
   if (w.draw) w.draw(c);
-  panelLayout(w, c).forEach(b => {
+  panelLayout(w, c).forEach((b, i) => {
     frame(b.x, b.y, b.w, b.h, WH); frame(b.x - 1, b.y - 1, b.w + 2, b.h + 2, BK);
     text(b.label, b.x + 8, b.y + 2, WH);
     if (drag && drag.k === "btn" && drag.w === w && drag.b.label === b.label) comp(b.x, b.y, b.w, b.h);
+    else if (w === active && w.bi === i) frame(b.x - 1, b.y - 1, b.w + 2, b.h + 2, OR);   // picked with the arrow keys
   });
 }
 function panelSize(lines, nbtn) {                 // wide enough for either language, so a switch never cuts a line
@@ -3598,7 +3691,7 @@ try {                                     // colours saved from Preferences
 } catch (_) {}
 applyLang();
 resize();
-runBoot(true).then(() => { if (location.hash === "#pgp") openPGP(); });   // faf.net/#pgp opens the PGP window (contact link of the Liberbench pages)
+runBoot(true).then(() => { hint(12000, matchMedia("(pointer:coarse)").matches); if (location.hash === "#pgp") openPGP(); });   // faf.net/#pgp opens the PGP window (contact link of the Liberbench pages)
 })();
 </script>
 </body>

@@ -38,8 +38,12 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
 ```
 
 - **Workbench:** Fenster ziehen, skalieren, schließen, Tiefe; Icons auswählen (Komplementfarben,
-  Schubladen ziehen sich auf) und per Doppelklick öffnen; Rechtsklick-Menü (Touch: Titelleiste
+  Schubladen ziehen sich auf) und per Doppelklick öffnen (Touch: ein Fingertipp;
+  die Titelleiste sagt es, bis das erste Icon geöffnet wurde); Rechtsklick-Menü (Touch: Titelleiste
   antippen) mit Clean Up, Version u. a.; Amiga-Mauszeiger samt „Zz“-Wolke.
+- **Tastatur:** Pfeiltasten wählen ein Icon oder einen Knopf, Eingabe öffnet oder drückt, Esc schließt das
+  Fenster; Tab führt weiter zu gewöhnlichen Links. Zwei Finger zoomen die Workbench. Ohne JavaScript zeigt die
+  Seite die Links.
 - **Schublade GitHub:** jedes öffentliche Repository als Icon, das es auf GitHub öffnet.
 - **Palette:** Icon „Workbench“ in der Schublade GitHub schaltet die vier Farbregister zwischen Original 1.3 und dem
   **Workbench Design 1.0** um — ein persönliches Design-System in warmen, gedämpften Farben mit
@@ -52,12 +56,12 @@ hoch wie breit). Keine Frameworks, kein Build-Schritt, keine Tracker.
   die Spiele bleiben im englischen Original.
 - **Speicher wie auf einem A500 mit 512K Chip-RAM:** Fenster kosten Speicher; wird es knapp,
   kommt „Not enough memory“, beim dritten Versuch in Folge eine Guru Meditation.
-- **AmigaShell:** `help`, `dir`, `info`, `avail`, `date`, `type about`, `version`, `xcopy`,
+- **AmigaShell:** `help`, `ki` (der Bericht über lokale KI), `dir`, `info`, `avail`, `date`, `type about`, `version`, `xcopy`,
   `virusx`, `sysinfo`, `caves`, `bitlings`, `reboot`, `sound off|on`, `lang de|en`, `guru` …
 - **Clock** mit Rauten, Rautenzeigern und Datum; **Kickstart**-Bild im Fenster.
 - **X-Copy:** Nachbau des Original-Bildschirms (Cachet 1988) mit Modi, START/END,
   Laufwerken und Spurrastern; COPY nach DF1: macht aus der NDOS-Diskette eine Kopie.
-- **Viren (harmlos, nur per Doppelklick):** **SCA** (1987) mit Originalmeldung; **Byte Bandit**
+- **Viren (harmlos, nur wenn man sie öffnet):** **SCA** (1987) mit Originalmeldung; **Byte Bandit**
   (1988) — Bildschirm wird dunkel, Tastatur „tot“, Bootblock-String glimmt auf. **VirusX**
   findet und entfernt beide.
 - **DF1:NDOS** → Requester „Not a DOS disk“.
