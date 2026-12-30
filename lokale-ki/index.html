@@ -20,16 +20,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Lokale KI auf dem NAS: UGREEN iDX6011 Pro mit RX 7900 XTX", "alternativeHeadline": "Lokale KI auf dem NAS", "description": "Ein 125B-Sprachmodell auf dem UGREEN iDX6011 Pro mit Radeon RX 7900 XTX im eGPU-Dock. Gemessen: Tempo, Strom, Wartezeit und Risiken. Rohdaten auf GitHub.", "inLanguage": "de", "url": "https://faf.net/lokale-ki/", "mainEntityOfPage": "https://faf.net/lokale-ki/", "image": "https://faf.net/lokale-ki/og-de.png", "datePublished": "2026-11-15", "dateModified": "2026-12-30", "author": {"@type": "Person", "name": "Frank", "url": "https://faf.net/"}, "publisher": {"@type": "Person", "name": "Frank", "url": "https://faf.net/"}, "isPartOf": {"@type": "WebSite", "name": "faf.net", "url": "https://faf.net/"}, "license": "https://opensource.org/license/mit", "about": ["UGREEN iDX6011 Pro", "Radeon RX 7900 XTX", "eGPU", "OCuLink", "llama.cpp", "lokales Sprachmodell"], "sameAs": "https://github.com/faf-net/liberbench-ugreen-idx6011"}</script>
 <meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem("lokale-ki-thema");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="idx.css?v=1d183372">
+<link rel="stylesheet" href="idx.css?v=c2dfe3f5">
 </head>
 <body>
 <header class="kopf">
   <a class="marke" href="./"><span class="pfad">faf.net/lokale-ki</span></a>
   <nav aria-label="Abschnitte"><a href="#ueberblick">Überblick</a><a href="#anlage">Aufbau</a><a href="#klug">Klug</a><a href="#tempo">Schnell</a><a href="#kontext">Kontext</a><a href="#deutsch">Deutsch</a><a href="#vektor">Unzensiert</a><a href="#versionen">Versionen</a><a href="#alltag">Alltag</a><a href="#grenzen">Grenzen</a></nav>
   <div class="fortschritt" aria-hidden="true"></div>
-  <div class="sprache"><b>Deutsch</b> · <a href="../local-ai/" hreflang="en" lang="en">English</a></div>
+  <div class="sprache"><b>Deutsch</b> · <a href="../local-ai/" hreflang="en" lang="en">English</a><button class="thema" type="button" hidden data-hell="Helle Darstellung" data-dunkel="Dunkle Darstellung"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.4a6.6 6.6 0 0 1 0 13.2z" fill="currentColor"/></svg></button></div>
 </header>
+<script>(function(){var w=document.documentElement,k=document.querySelector(".thema"),m=matchMedia("(prefers-color-scheme:light)");function geraet(){return m.matches?"light":"dark"}function zeige(){var t=(w.dataset.theme||geraet())==="light"?k.dataset.dunkel:k.dataset.hell;k.title=t;k.setAttribute("aria-label",t)}k.onclick=function(){var n=(w.dataset.theme||geraet())==="light"?"dark":"light",frei=n===geraet();if(frei)delete w.dataset.theme;else w.dataset.theme=n;try{frei?localStorage.removeItem("lokale-ki-thema"):localStorage.setItem("lokale-ki-thema",n)}catch(e){}zeige()};m.addEventListener("change",zeige);zeige();k.hidden=false})()</script>
 <main>
 <section class="auftakt">
   <p class="dach">UGREEN iDX6011 Pro · eGPU-Dock · Radeon RX 7900 XTX</p>
@@ -205,7 +207,7 @@ Einlesen     424 W    285 W   <span class="a">███████████�
 </section>
 </main>
 <footer>
-  <p>Projekt: Liberbench · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/README.de.md">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · Stand 30.12.2026 · db3b281 · <a href="../">faf.net</a> · <a href="../?lang=de#pgp">Kontakt</a></p>
+  <p>Projekt: Liberbench · <a href="https://github.com/faf-net/liberbench-ugreen-idx6011/blob/main/README.de.md">github.com/faf-net/liberbench-ugreen-idx6011</a> · MIT · Stand 30.12.2026 · 09919c3 · <a href="../">faf.net</a> · <a href="../?lang=de#pgp">Kontakt</a></p>
   <p class="eof">[ EOF ]</p>
 </footer>
 </body>
